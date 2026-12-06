@@ -1,0 +1,3953 @@
+print($param0)
+{
+	if (not object_2d_is_exist("PrintText")) {
+		create_object_2d("PrintText", 0, 100, 100);
+	}
+	set_text_format("PrintText", 512); // required for the text to render
+	object_2d_set_text_color("PrintText", 1f, 1f, 1f); // we set colour before writing text, otherwise it will not apply to the text
+	set_object_2d_text("PrintText", $param0);
+	object_2d_move("PrintText", 100, 100); // sync the text position and object position so the text does not render at (0, 0)
+}
+
+__MenuList_SetFocus($param0)
+{
+	for ($local0 = 0; $local0 < $global22; $local0++) {
+		if $param0 == $local0 {
+			set_object_2d_texture_animated($global2[$local0], object_2d_get_property($global2[$local0], 8));
+			set_object_2d_property($global2[$local0], 10, 1);
+		} else {
+			set_object_2d_texture_animated($global2[$local0], object_2d_get_property($global2[$local0], 7));
+			set_object_2d_property($global2[$local0], 10, 0);
+		}
+	}
+}
+
+__MenuList_SetAnime($param0, $param1, $param2, $param3)
+{
+	set_object_2d_property($param0, 7, $param1);
+	set_object_2d_property($param0, 8, $param2);
+	set_object_2d_property($param0, 9, $param3);
+}
+
+MenuList_CategorySetup($param0, $param1, $param2, $param3, $param4, $param5, $param6)
+{
+	$global17 = 0;
+	$global11 = 0;
+	$global16 = -1;
+	$global12 = $param0;
+	$global13 = new[$param0];
+	$global14 = new[$param0];
+	$global15 = new[$param0];
+	for ($local0 = 0; $local0 < $param0; $local0++) {
+		$global13[$local0] = 0;
+		$global14[$local0] = 0;
+	}
+	if $param0 > 0 {
+		$global15[0] = $param1;
+	}
+	if $param0 > 1 {
+		$global15[1] = $param2;
+	}
+	if $param0 > 2 {
+		$global15[2] = $param3;
+	}
+	if $param0 > 3 {
+		$global15[3] = $param4;
+	}
+	if $param0 > 4 {
+		$global15[4] = $param5;
+	}
+	if $param0 > 5 {
+		$global15[5] = $param6;
+	}
+}
+
+MenuList_BtnSetupTouch($param0, $param1, $param2, $param3, $param4, $param5, $param6, $param7, $param8, $param9, $param10, $param11)
+{
+	MenuList_BtnSetupTouchEx($param0, $param1, $param2, 200, $param3, $param4, $param5, $param6, $param7, $param8, $param9, $param10, $param11);
+}
+
+MenuList_BtnSetupTouchEx($param0, $param1, $param2, $param3, $param4, $param5, $param6, $param7, $param8, $param9, $param10, $param11, $param12)
+{
+	MenuList_BtnSetupOrigin($param0, $param1, $param2, $param3, $param4, $param5, $param6, $param7, $param8, $param9, $param10, $param11, $param12, "Menu_CreateMatrixBtnTouch", 0);
+}
+
+MenuList_BtnSetup($param0, $param1, $param2, $param3, $param4, $param5, $param6, $param7, $param8, $param9, $param10, $param11)
+{
+	MenuList_BtnSetupEx($param0, $param1, $param2, 200, $param3, $param4, $param5, $param6, $param7, $param8, $param9, $param10, $param11);
+}
+
+MenuList_BtnSetupEx($param0, $param1, $param2, $param3, $param4, $param5, $param6, $param7, $param8, $param9, $param10, $param11, $param12)
+{
+	MenuList_BtnSetupOrigin($param0, $param1, $param2, $param3, $param4, $param5, $param6, $param7, $param8, $param9, $param10, $param11, $param12, "Menu_CreateMatrixBtnPushLinkOff", 1);
+}
+
+MenuList_BtnSetupOrigin($param0, $param1, $param2, $param3, $param4, $param5, $param6, $param7, $param8, $param9, $param10, $param11, $param12, $param13, $param14)
+{
+	$local0 = 0;
+	$local1 = 0;
+	MenuList_BtnSetupOriginEx($param0, $param1, $param2, $param3, $param4, $param5, $param6, $param7, $param8, $param9, $param10, $param11, $param12, $param13, $param14, $local0, $local1);
+}
+
+MenuList_BtnSetupOriginEx($param0, $param1, $param2, $param3, $param4, $param5, $param6, $param7, $param8, $param9, $param10, $param11, $param12, $param13, $param14, $param15, $param16)
+{
+	$global0 = $param0;
+	$global23 = $param12;
+	$global21 = $param1;
+	$global22 = $param1 + 2;
+	$global2 = new[$global22];
+	$global3 = new[$global22];
+	$global4 = new[$global22];
+	$global5 = new[$global22];
+	$global6 = new[$global22];
+	$global7 = new[$global22];
+	$global8 = new[$global22];
+	for ($global24 = 6f; $param12 % $global24 != 0; $global24 += 1f) {
+	}
+	$local0 = create_object_2d(format("%s_cover1", $param0), 1, $param3, 1);
+	sub5006($local0, 0);
+	$local1 = create_object_2d(format("%s_cover2", $param0), 1, $param3, 1);
+	sub5006($local1, 0);
+	run_engine_command(1032, 0);
+	$global1 = create_object_2d(format("%s_parent", $param0), 1, $param3, $param4);
+	sub5006($global1, 0);
+	object_2d_set_pen_callback($global1, "__MenuList_MoveCheckLoop"h);
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnSetupRow(1, $global22, 1, "__MenuList_Select", 2);
+	run_engine_command(1500, $global21, 2, $param0, $param3, $param4, $param2, $param12, $global1);
+	$local2 = $global23 - 13;
+	$local3 = sub16524();
+	if $local3 == 0 or $local3 == 1 {
+		$local2 = $global23 - 16;
+	}
+	for ($local4 = 0; $local4 < $global22; $local4++) {
+		$local5 = format("%s_btn_%02d", $param0, $local4);
+		sub21($param13, 0, $local4, $local5, $param2, $param3, $param4, 1, $param5, $param6, $param7, 0, 0, $param8, $param9, $param10, $param11, 0.9f);
+		$global2[$local4] = crc32($local5);
+		if $param14 {
+			assign_object_2d_advanced_ui_callback($global2[$local4], "MenuList_MatrixNormal", "MenuList_MatrixTouch", "Menu_MatrixClick");
+			run_engine_command(1019, 0);
+		} else {
+			assign_object_2d_basic_ui_callback($global2[$local4], "MenuList_MatrixNormal", "MenuList_MatrixTouch");
+			run_engine_command(1019, 1);
+		}
+		if $local4 == $global22 - 1 {
+			$local6 = 512;
+		} else {
+			$local6 = 64;
+		}
+		$local7 = format("%s_msg1_%02d", $param0, $local4);
+		$global3[$local4] = crc32($local7);
+		if $local3 == 2 {
+			yw2.seq.prog_common_011d.Common_MsgSmallSetup($local7, $local6, $param15, $param16 + 2, 16, 16, 0, $local2, 0);
+		} else {
+			yw2.seq.prog_common_011d.Common_MsgSmallSetup($local7, $local6, $param15, $param16, 16, 16, 0, $local2, 0);
+		}
+		sub5958($local7, "#FIX_ANM_DPT_CMP");
+		$local8 = format("%s_msg2_%02d", $param0, $local4);
+		$global4[$local4] = crc32($local8);
+		yw2.seq.prog_common_011d.Common_MsgSmallSetup($local8, $local6, 0, 0, 16, 16, 0, $local2, 0);
+		sub5958($local8, "#FIX_ANM_DPT_CMP");
+		$local6 = format("%s_img1_%02d", $param0, $local4);
+		$global5[$local4] = crc32($local6);
+		$local7 = format("%s_img2_%02d", $param0, $local4);
+		$global6[$local4] = crc32($local7);
+		$local8 = format("%s_num1_%02d", $param0, $local4);
+		$global7[$local4] = crc32($local8);
+		object_2d_set_texture($global7[$local4], 0xE2407567h);
+		set_object_2d_tint($global7[$local4], 0.19607843f, 0.19607843f, 0.19607843f);
+		$local9 = format("%s_num2_%02d", $param0, $local4);
+		$global8[$local4] = crc32($local9);
+		object_2d_set_texture($global8[$local4], 0xE2407567h);
+		set_object_2d_tint($global8[$local4], 0.19607843f, 0.19607843f, 0.19607843f);
+	}
+	__MenuList_UnnecessaryCtrlOff();
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnSetRowMax($global21);
+	MenuList_DrawInit($global15[$global11]);
+}
+
+MenuList_SetupSubBtn($param0, $param1, $param2, $param3)
+{
+	$global9 = new[$global22];
+	$global10 = new[$global22];
+	run_engine_command(1502, $param0, $param1, $param2);
+	for ($local0 = 0; $local0 < $global22; $local0++) {
+		$local1 = format("%s_sub_btn1_%02d", $param0, $local0);
+		$global9[$local0] = crc32($local1);
+		$local2 = format("%s_sub_btn2_%02d", $param0, $local0);
+		$global10[$local0] = crc32($local2);
+		object_2d_set_texture($global9[$local0], $param3);
+		object_2d_set_texture($global10[$local0], $param3);
+	}
+}
+
+MenuList_MatrixNormal()
+{
+	if crc32(sub5621($ctx0)) == $ctx9 {
+		set_object_2d_texture_animated($ctx0, $ctx8);
+		run_engine_command(1003, $ctx11);
+		return 0;
+	}
+	yw2.seq.prog_menu_006c.Menu_MatrixNormal();
+}
+
+MenuList_MatrixTouch()
+{
+	if sub5040($global18) {
+		return 0;
+	}
+	yw2.seq.prog_menu_006c.Menu_MatrixTouch();
+}
+
+__MenuList_Select($param0, $param1, $param2, $param3, $param4, $param5, $param6)
+{
+	$local0 = get_user_input_lock_state();
+	set_user_input_lock_state(1);
+	if $global25 == 1 and ($global17 <= $global21 or $param2 == 1 or $param2 == 0) {
+		set_user_input_lock_state(0);
+		return 0;
+	}
+	$local1 = $param0;
+	if $param2 >= 0 {
+		$local2 = 1;
+		$local3 = 0;
+		if $param2 == 1 or $param2 == 0 {
+			$local4 = yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnGetFocusIndex();
+			$local5 = $param6;
+			if $param2 == 1 {
+				$param6 = math_min($global13[$global11] + $global21, MenuList_UpDownScrollGetOffsetMax());
+				$local6 = $param6 - $local5;
+				if $local6 < $global21 {
+					$local1 = math_min($local4 + $global21 - $local6, $global21 - 1);
+					run_engine_command(1003, $local1, 0);
+					if $local4 == $local1 {
+						$local2 = 0;
+					}
+				}
+			} else {
+				$param6 = math_max($global13[$global11] - $global21, 0);
+				$local6 = $param6 - $local5;
+				if $local6 > -$global21 {
+					$local1 = math_max($local4 - ($global21 + $local6), 0);
+					run_engine_command(1003, $local1, 0);
+					if $local4 == $local1 {
+						$local2 = 0;
+					}
+				}
+			}
+			$local3 = 1;
+		}
+		$local4 = $param6 - $global13[$global11];
+		if $global25 == 1 and $local4 == 0 {
+			if $param2 == 2 {
+				$local4 = -1;
+			}
+			if $param2 == 3 {
+				$local4 = 1;
+			}
+		}
+		if $local4 != 0 {
+			if $local3 or $local4 > 1 or $local4 < -1 {
+				if $local2 {
+					yw2.seq.prog_menu_006c.Menu_MatrixBtnSelectPlaySE();
+				}
+				$global13[$global11] = $param6;
+				MenuList_UpDownScrollSetOffset($param6);
+				MenuList_DrawUpdate($global15[$global11], $param6);
+				MenuList_UpDownScrollBarMovePos($global20, $param6, $global24);
+				yw2.seq.prog_common_011d.WaitFrame($global24);
+			} else {
+				$local5 = object_3d_is_exist(0x5453520Ah);
+				if $local5 {
+					object_3d_set_property(0x5453520Ah, 10, 1);
+					yw2.seq.menu.CombineMenu.MemberMenu_CharaDrawLock();
+					yw2.seq.prog_common_011d.SetAlpha3DOAttach(0x5453520Ah, 0f);
+				}
+				set_user_input_lock_state(0);
+				$local6 = ctrl_btn_held($param2);
+				$local7 = MenuList_UpDownScrollGetOffsetMax();
+				while (ctrl_btn_pressed($param2)) {
+					if $global13[$global11] == 0 and $local4 == -1 {
+						break;
+					}
+					if $global13[$global11] == $local7 and $local4 == 1 {
+						break;
+					}
+					if $local2 {
+						yw2.seq.prog_menu_006c.Menu_MatrixBtnSelectPlaySE();
+					}
+					set_user_input_lock_state(1);
+					$local8 = $global13[$global11];
+					$local9 = yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnGetFocusIndex();
+					yw2.seq.menu.DictionaryMenu_002f.MenuList_PreScrollUpdate($local9, $local9 + $global13[$global11]);
+					if $local4 == 1 {
+						__MenuList_SetFocus($global21);
+					} else {
+						__MenuList_SetFocus($global22 - 1);
+					}
+					$global13[$global11] = math_clamp($global13[$global11] + $local4, 0, $local7);
+					set_object_2d_animation_smooth($global1, 0, -$global23 * $local4, $global24, 0);
+					MenuList_UpDownScrollBarMovePos($global20, $global13[$global11], $global24);
+					while (object_2d_move_animation_is_not_over($global1));
+					object_2d_set_offset($global1, 0, 0);
+					MenuList_UpDownScrollSetOffset($global13[$global11]);
+					MenuList_DrawUpdate($global15[$global11], $global13[$global11]);
+					MenuList_InfoUpdate($local9 + $global13[$global11]);
+					__MenuList_SetFocus($local9);
+					if $local6 {
+						$local10 = 0;
+						while (sub11006($param2)) {
+							if $local10 >= 20f - $global24 {
+								break;
+							}
+							yield;
+							$local10++;
+						}
+						$local6 = 0;
+					}
+					set_user_input_lock_state(0);
+				}
+				$local10 = object_2d_get_property($global2[$local9], 15);
+				object_2d_set_tint_animated($global2[$local9], $local10, $local10, $local10, 60, 33);
+				if $local5 {
+					object_3d_set_property(0x5453520Ah, 10, 0);
+					yw2.seq.menu.CombineMenu.MemberMenu_CharaDrawUnLock();
+				}
+			}
+		} else {
+			if $local2 {
+				yw2.seq.prog_menu_006c.Menu_MatrixBtnSelectPlaySE();
+			}
+			MenuList_DrawUpdate($global15[$global11], $param6);
+		}
+	}
+	$global14[$global11] = $local1;
+	if $param2 < 0 {
+		MenuList_DrawUpdate($global15[$global11], $param6);
+		MenuList_InfoUpdate($local1 + $global13[$global11]);
+		set_user_input_lock_state($local0);
+		while (ctrl_pen_is_on_main()) {
+			if math_abs(get_touch_delta_y()) >= 4 {
+				object_2d_bind_ev_callback($global18, "ListPenScroll_TchTouch"h);
+			}
+			yield;
+		}
+	} else {
+		MenuList_InfoUpdate($local1 + $global13[$global11]);
+		set_user_input_lock_state($local0);
+	}
+}
+
+ListMenu_CurrentListUpdate($param0)
+{
+	ListMenu_ListUpdate($global11, $param0);
+}
+
+ListMenu_ListUpdate($param0, $param1)
+{
+	$local0 = $global17;
+	$local1 = 0;
+	if $param1 > 0 {
+		$global17 = sub21($param1, $global15[$param0]);
+	}
+	$global16 = -1;
+	if $local0 > $global17 and $global11 == $param0 and $global17 >= $global21 {
+		$local2 = $global17 - $local0;
+		if $global13[$param0] + $global21 > $global17 {
+			$global13[$param0] += $local2;
+		}
+		$local1 = 1;
+	}
+	if $global11 != $param0 {
+		if $global13[$param0] + $global21 > $global17 and $global17 >= $global21 {
+			$global13[$param0] += $global17 - $global21 - $global13[$param0];
+		}
+		$local1 = 1;
+	}
+	MenuList_UpDownScrollSetup($global17, $global21);
+	MenuList_UpDownScrollBarSetPos($global20, $global13[$param0]);
+	MenuList_UpDownScrollSetOffset($global13[$param0]);
+	MenuList_DrawUpdate($global15[$param0], $global13[$param0]);
+	object_2d_move($global1, 0, 0);
+	$local3 = 0;
+	if $global11 != $param0 {
+		$local2 = $param0 - $global11;
+		if $local2 < 0 and $local2 > -($global12 - 1) or $local2 == $global12 - 1 {
+			$local3 = -1;
+		} else {
+			$local3 = 1;
+		}
+		$global11 = $param0;
+	}
+	if $local1 {
+		yw2.seq.prog_menu_006c.Menu_MatrixBtnSetFocusIndex($global14[$param0]);
+	}
+	return $local3;
+}
+
+__MenuList_MoveCheckLoop()
+{
+	while (true) {
+		object_2d_get_drag_delta($ctx0, $local0, $local1);
+		$local2 = MenuList_UpDownScrollGetOffsetMax();
+		$local3 = run_engine_command(1031);
+		if $local3 != 0 or $local1 >= $global23 or $local1 <= -$global23 {
+			$local1 = $local1 + $local3;
+			if $local1 >= $global23 or $local1 <= -$global23 {
+				$local4 = math_round(-$local1 / $global23);
+				$global13[$global11] = math_clamp($global13[$global11] + $local4, 0, $local2);
+				$local1 = $local1 + $global23 * $local4;
+				if $global16 >= 0 {
+					$local5 = $global16 - $global13[$global11];
+					if $local5 == -1 {
+						$local5 = $global22 - 1;
+					} else if $local5 == $global22 - 1 {
+						$local5 = $global22;
+					}
+					__MenuList_SetFocus($local5);
+					for ($local6 = 0; $local6 < $global22; $local6++) {
+						set_object_2d_tint($global2[$local6], 1f, 1f, 1f);
+					}
+				}
+				MenuList_UpDownScrollSetOffset($global13[$global11]);
+				MenuList_DrawUpdate($global15[$global11], $global13[$global11]);
+			}
+			if $global13[$global11] == 0 and $local1 > 0 {
+				$local1 = 0;
+				run_engine_command(1030, 0);
+			}
+			if $global13[$global11] == $local2 and $local1 < 0 {
+				$local1 = 0;
+				run_engine_command(1030, 0);
+			}
+			object_2d_move($ctx0, $local0, $local1);
+			MenuList_UpDownScrollBarSetPosEx($global20, $global13[$global11], -((float)$local1 / (float)$global23));
+		}
+		yield;
+	}
+}
+
+MenuList_CreateScrollBar($param0, $param1, $param2, $param3, $param4, $param5, $param6, $param7, $param8, $param9, $param10, $param11, $param12)
+{
+	MenuList_CreateScrollBarEx($param0, $param1, $param2, $param3, 122, $param4, $param5, $param6, $param7, $param8, $param9, $param10, $param11, $param12, 1);
+}
+
+MenuList_CreateScrollBarEx($param0, $param1, $param2, $param3, $param4, $param5, $param6, $param7, $param8, $param9, $param10, $param11, $param12, $param13, $param14)
+{
+	MenuList_CreateScrollBG($param0, $param1, $param4, $param5, $param2, $param11);
+	MenuList_CreateScrollMoveBar($param0, $param1, $param3, $param4, $param5, $param6, $param7, $param8, $param9, $param10, $param12, $param13);
+	if $param14 {
+		object_2d_set_parent($global20, $global19);
+	}
+	sub5251($global19, $local0, $local1);
+	$local2 = $local1 + $param13;
+	MenuList_CreateScrollCover($local2 - 64 - 3, $local2 + $param10 + 3);
+}
+
+MenuList_CreateScrollBG($param0, $param1, $param2, $param3, $param4, $param5)
+{
+	$global19 = create_object_2d($param0, 1, $param2, $param3, $param4, $param5);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm($global19, $param1, $param5, 0f, 1f);
+	sub5006($global19, 0);
+}
+
+MenuList_CreateScrollMoveBar($param0, $param1, $param2, $param3, $param4, $param5, $param6, $param7, $param8, $param9, $param10, $param11)
+{
+	$global20 = create_object_2d(format("%s_bar", $param0), 1, $param3, $param4, $param1, $param2, 0, $param5, $param6, $param7, $param8, $param9);
+	object_2d_set_offset($global20, $param10, $param11);
+}
+
+MenuList_CreateScrollCover($param0, $param1)
+{
+	yw2.seq.prog_common_011d.Common_AnmObjSetup(format("%s_cover1", $global0), 0xE2407567h, "cover", 0, $param0, 0f, 1f);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup(format("%s_cover2", $global0), 0xE2407567h, "cover", 0, $param1, 0f, 1f);
+}
+
+MenuList_UpDownScrollSetup($param0, $param1)
+{
+	$local0 = 0;
+	if $param0 > $param1 {
+		$local1 = $param0 - $param1;
+		MenuList_SetupBarAnm($local1);
+		$local0 = 1;
+		set_object_2d_texture_animated($global19, object_2d_get_property($global19, 4));
+		sub5252($global19);
+	} else {
+		run_engine_command(1023, 0);
+		set_object_2d_texture_animated($global19, object_2d_get_property($global19, 5));
+		sub5252($global19);
+	}
+	object_2d_set_visibility($global20, $local0);
+}
+
+MenuList_SetupBarAnm($param0)
+{
+	$local0 = object_2d_get_property($global20, 7);
+	$local1 = object_2d_get_property($global20, 8);
+	$local2 = object_2d_get_property($global20, 9);
+	$local3 = object_2d_get_property($global20, 10);
+	$local4 = object_2d_get_property($global20, 11);
+	run_engine_command(1023, $param0);
+	$local5 = $global21;
+	$local6 = $local4 - 2f * $local3;
+	$local7 = (float)$local4 / (float)($local5 + $param0);
+	$local8 = math_min($local7, $local6 / (float)$param0);
+	set_object_2d_property($global20, 6, $local8);
+	$local9 = math_max(0f, $local6 / $local3 - (float)$param0 * ($local8 / $local3));
+	$local10 = object_2d_get_property($global20, 0);
+	sub3574($local10, object_2d_get_property($global20, 4), object_2d_get_property($global20, 5));
+	sub3575($local10, $local0, $local1 - $local3, $local2, $local3, 0, 0);
+	sub3575($local10, $local0, $local1, $local2, $local3, 0, $local3, 1f, $local9);
+	sub3575($local10, $local0, $local1 + $local3, $local2, $local3, 0, $local3 + $local9 * $local3);
+	sub3576($local10);
+}
+
+MenuList_UpDownScrollSetOffset($param0)
+{
+	run_engine_command(1021, $param0);
+}
+
+MenuList_UpDownScrollGetOffsetMax()
+{
+	return run_engine_command(1025);
+}
+
+MenuList_UpDownScrollBarMovePos($param0, $param1, $param2)
+{
+	tween_object_2d($param0, 0, object_2d_get_property($param0, 6) * $param1, $param2, 0);
+}
+
+MenuList_UpDownScrollBarSetPos($param0, $param1)
+{
+	MenuList_UpDownScrollBarSetPosEx($param0, $param1, 0);
+}
+
+MenuList_UpDownScrollBarSetPosEx($param0, $param1, $param2)
+{
+	$local0 = object_2d_get_property($param0, 6);
+	object_2d_move($param0, 0, $local0 * $param1 + $local0 * $param2);
+}
+
+MenuList_SelectBlank($param0)
+{
+	object_2d_set_visibility($global3[$param0], 0);
+	object_2d_set_visibility($global4[$param0], 0);
+	object_2d_set_visibility($global5[$param0], 0);
+	object_2d_set_visibility($global6[$param0], 0);
+	object_2d_set_visibility($global7[$param0], 0);
+	object_2d_set_visibility($global8[$param0], 0);
+}
+
+MenuList_GetCharaHandle($param0, $param1)
+{
+	if $param0 >= $global22 - 1 {
+		return yw2.seq.prog_menu_006c.Menu_PartyGetCharaHandle($param0 - $global22 + $param1);
+	} else {
+		return yw2.seq.prog_menu_006c.Menu_PartyGetCharaHandle($param0 + $param1);
+	}
+}
+
+MenuList_GetCurrentCharaHandle()
+{
+	return yw2.seq.prog_menu_006c.Menu_PartyGetCharaHandle(yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnGetFocusIndex() + $global13[$global11]);
+}
+
+MenuList_CreateScrollCollision($param0)
+{
+	MenuList_CreateScrollCollisionEx2($param0, 122, 304);
+}
+
+MenuList_CreateScrollCollisionEx($param0, $param1)
+{
+	MenuList_CreateScrollCollisionEx2($param0, $param1, 304);
+}
+
+MenuList_CreateScrollCollisionEx2($param0, $param1, $param2)
+{
+	$global18 = create_object_2d($param0, 1, $param1, 1, 0, $global23, "__ListPenScroll_End"h, $global1, 0, 0, 0, 0, 0);
+	assign_object_2d_basic_ui_callback($global18, "yw2.seq.prog_menu_006c.PenScroll_TchNormal"h, "ListPenScroll_TchTouch"h);
+	sub5251($global20, $local0, $local1);
+	$local2 = sub5011($global20);
+	if $local2 {
+		object_2d_get_drag_delta($local2, $local3, $local4);
+		$local1 += $local4;
+	}
+	$local3 = 8;
+	$local4 = $local1 - 3;
+	sub5051($global18, 1, $local3, $local4, $param2, $global23 * $global21 + 3);
+}
+
+ListPenScroll_TchTouch()
+{
+	if $global16 == -1 {
+		$global16 = yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnGetFocusIndex() + $global13[$global11];
+	}
+	yw2.seq.prog_menu_006c.PenScroll_TchTouch();
+}
+
+__ListPenScroll_End()
+{
+	$local0 = get_user_input_lock_state();
+	set_user_input_lock_state(1);
+	__MenuList_UnnecessaryCtrlOff();
+	object_2d_get_drag_delta($global1, $local1, $local2);
+	$local3 = $global23 / 2f;
+	$local4 = 0;
+	if $local2 < -$local3 {
+		$local4 = -$global23;
+	}
+	if $local2 > $local3 {
+		$local4 = $global23;
+	}
+	object_2d_move($global1, 0, $local4);
+	yield;
+	if $global16 >= 0 {
+		$local5 = $global16 - $global13[$global11];
+		if $local5 < 0 {
+			$local5 = 0;
+		} else if $local5 >= $global21 {
+			$local5 = $global21 - 1;
+		}
+		run_engine_command(1003, $local5, 0);
+		MenuList_DrawUpdate($global15[$global11], $global13[$global11]);
+		$global16 = -1;
+	}
+	set_user_input_lock_state($local0);
+	spawn_coroutine(0xE16A8E0Ah, yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnGetFocusIndex() + $global13[$global11]);
+}
+
+__MenuList_UnnecessaryCtrlOff()
+{
+	for ($local0 = 0; $local0 < $global22; $local0++) {
+		sub5006($global5[$local0], 0);
+		sub5006($global6[$local0], 0);
+		if $local0 >= $global21 {
+			sub5006($global2[$local0], 0);
+			run_engine_command(1006, $local0, 1);
+		}
+	}
+}
+
+MenuList_FocusBlink()
+{
+	$temp1 = yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnGetFocusIndex();
+	$local0 = $global2[$temp1];
+	set_object_2d_tint($local0, 1f, 1f, 1f);
+	object_2d_set_tint_animated($local0, 2f, 2f, 2f, 10, 5);
+	yw2.seq.prog_common_011d.WaitFrame(10);
+}
+
+MenuList_CoverActive($param0)
+{
+	object_2d_set_visibility(format("%s_cover1", $global0), $param0);
+	object_2d_set_visibility(format("%s_cover2", $global0), $param0);
+	for ($local0 = $global21; $local0 < $global22; $local0++) {
+		object_2d_set_visibility($global2[$local0], $param0);
+		object_2d_set_visibility($global3[$local0], $param0);
+		object_2d_set_visibility($global4[$local0], $param0);
+		object_2d_set_visibility($global5[$local0], $param0);
+		object_2d_set_visibility($global6[$local0], $param0);
+		object_2d_set_visibility($global7[$local0], $param0);
+		object_2d_set_visibility($global8[$local0], $param0);
+	}
+}
+
+GetListCategoryNum()
+{
+	return $global12;
+}
+
+GetListAllNum()
+{
+	return $global17;
+}
+
+GetListSeeNum()
+{
+	return $global21;
+}
+
+GetListSeeAndMarginNum()
+{
+	return $global22;
+}
+
+MenuList_GetCurrentCategory()
+{
+	return $global15[$global11];
+}
+
+MenuList_GetListBtn($param0)
+{
+	return $global2[$param0];
+}
+
+MenuList_GetListMsg1($param0)
+{
+	return $global3[$param0];
+}
+
+MenuList_GetListMsg2($param0)
+{
+	return $global4[$param0];
+}
+
+MenuList_GetListImg1($param0)
+{
+	return $global5[$param0];
+}
+
+MenuList_GetListImg2($param0)
+{
+	return $global6[$param0];
+}
+
+MenuList_GetListNum1($param0)
+{
+	return $global7[$param0];
+}
+
+MenuList_GetListNum2($param0)
+{
+	return $global8[$param0];
+}
+
+MenuList_GetListSubBtn1($param0)
+{
+	return $global9[$param0];
+}
+
+MenuList_GetListSubBtn2($param0)
+{
+	return $global10[$param0];
+}
+
+MenuList_GetListCover1($param0)
+{
+	return format("%s_cover1", $param0);
+}
+
+MenuList_GetListCover2($param0)
+{
+	return format("%s_cover2", $param0);
+}
+
+MenuList_GetListParent()
+{
+	return $global1;
+}
+
+MenuList_GetScrollBar()
+{
+	return $global20;
+}
+
+IconScroll_SetupParam($param0, $param1, $param2, $param3, $param4)
+{
+	$global27 = $param0;
+	$global26 = $param1;
+	$global29 = 0;
+	$global28 = $param2;
+	$global32 = $param3;
+	$global33 = $param4;
+}
+
+IconScroll_CreateScrollObject($param0, $param1, $param2, $param3, $param4, $param5, $param6, $param7, $param8, $param9, $param10, $param11, $param12, $param13, $param14)
+{
+	create_object_2d("icon_scroll_bar_bg", 1, 140, $param3);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0xC4AE93B5h, $param0, $param1, 0f, 1f);
+	set_object_2d_opacity(0xC4AE93B5h, 0);
+	create_object_2d("icon_scroll_bar", 1, 140, $param3, $param0, $param2, 0, $param10, $param11, $param12, $param13, $param14);
+	set_object_2d_opacity(0xC2BA543Ch, 0);
+	object_2d_set_parent(0xC2BA543Ch, 0xC4AE93B5h);
+	if $param4 or $param5 {
+		create_object_2d("icon_arrow_base", 1, 190, $param3);
+		yw2.seq.prog_menu_006c.Menu_SideScrollArrowSetup("icon_arrow_l", "icon_arrow_r", "mm_res_banm_skin", 190, $param3, $param4, $param5, "IconScroll_ArrowLTouch"h, "IconScroll_ArrowRTouch"h);
+		object_2d_set_parent(0x9CB62932h, 0x2EEA08E4h);
+		object_2d_set_parent(0x66B91451h, 0x2EEA08E4h);
+	}
+	yw2.seq.prog_menu_006c.Menu_PenScrollCreate(1, $global32, "icon_scroll_col", 140, $param3, $param6, $param7, $param8, $param9, "PenScroll_End", 0, 0);
+	create_object_2d("icon_scroll_base", 1, 140, $param3);
+	sub5006(0xD96C8DC8h, 0);
+	object_2d_set_pen_callback(0xD96C8DC8h, "IconScroll_MoveCheckLoop"h);
+	set_object_2d_opacity(0xD96C8DC8h, 0);
+}
+
+IconScroll_SetupMatrix($param0, $param1)
+{
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnSetupRow($global27, $global26, 1, "IconScroll_MatrixSelect", 2);
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnSetNotRepeat(0, 0);
+	if 0 < $global27 {
+		create_object_2d("icon_cursor", 1, 160, $param0);
+		yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x9D5508ADh, $param1, "cursor", 0f, 1f);
+		object_2d_set_tint_animated(0x9D5508ADh, 0.8f, 0.8f, 0.8f, 60, 33);
+		set_object_2d_opacity(0x9D5508ADh, 0);
+		object_2d_set_parent(0x9D5508ADh, 0xD96C8DC8h);
+	}
+	yw2.seq.prog_menu_006c.Menu_SideScrollSetup($global27 * $global26, $global28 * $global26, $global26, 0xC2BA543Ch);
+	IconScroll_UpdateScrollBar(0);
+}
+
+IconScroll_UpdateScrollBar($param0)
+{
+	if $param0 {
+		yw2.seq.prog_menu_006c.Menu_SideScrollBarMovePos(0xC2BA543Ch, $global29, 6f);
+	} else {
+		yw2.seq.prog_menu_006c.Menu_SideScrollBarSetPos(0xC2BA543Ch, $global29);
+	}
+	yw2.seq.prog_menu_006c.Menu_SideScrollSetOffset($global29);
+	$local0 = $global27 - $global28;
+	yw2.seq.prog_menu_006c.Menu_SideScrollArrowSetDraw(0x9CB62932h, $global29 > 0);
+	yw2.seq.prog_menu_006c.Menu_SideScrollArrowSetDraw(0x66B91451h, $global29 < $local0);
+}
+
+IconScroll_ScrollArrowSetOfs($param0, $param1)
+{
+	object_2d_set_offset(0x2EEA08E4h, $param0, $param1);
+}
+
+IconScroll_ArrowLTouch()
+{
+	IconScroll_ArrowLRTouch(-1);
+}
+
+IconScroll_ArrowRTouch()
+{
+	IconScroll_ArrowLRTouch(1);
+}
+
+IconScroll_ArrowLRTouch($param0)
+{
+	while (ctrl_pen_is_on_main() and sub5063(0x9D5508ADh)) {
+		$local0 = $global29;
+		$local1 = $global27 - $global28;
+		$global29 = math_clamp($global29 + $param0, 0, $local1);
+		if $global29 == $local0 {
+			break;
+		}
+		IconScroll_MatrixBtnSetFocus();
+		yw2.seq.prog_menu_006c.Menu_SideScrollBarMovePos(0xC2BA543Ch, $global29, 6f);
+		tween_object_2d(0xD96C8DC8h, -$global32 * $global29, 0, 6f, 0);
+		while (object_2d_tween_is_not_over(0xD96C8DC8h));
+		yw2.seq.prog_menu_006c.Menu_MatrixBtnSelectPlaySE();
+		IconScroll_UpdateScrollBar(0);
+	}
+	set_user_input_lock_state(0);
+}
+
+IconScroll_ExecTouchScroll()
+{
+	$local0 = ctrl_pen_get_lx();
+	$local1 = ctrl_pen_get_ly();
+	object_2d_get_rect_bounds(0xA7F42EE6h, $local2, $local3, $local4, $local5);
+	if $local2 <= $local0 and $local0 <= $local2 + $local4 and $local3 <= $local1 and $local1 <= $local3 + $local5 {
+		while (ctrl_pen_is_on_main()) {
+			if math_abs(get_touch_delta_x()) >= 4 {
+				object_2d_bind_ev_callback(0xA7F42EE6h, "yw2.seq.prog_menu_006c.PenScroll_TchTouch"h);
+				return 0;
+			}
+			yield;
+		}
+	}
+}
+
+IconScroll_MatrixSelect($param0, $param1, $param2, $param3, $param4, $param5)
+{
+	set_user_input_lock_state(1);
+	IconScroll_UpdateSelect($param0, $param1, $param2, $param3, $param4);
+	object_2d_set_visibility2(0x9D5508ADh, 1);
+	if $param2 >= 0 {
+		yw2.seq.prog_menu_006c.Menu_MatrixBtnSelectPlaySE();
+	}
+	$local0 = $global29;
+	$local1 = $param0 / $global26;
+	$global30 = $local1 - $global29;
+	if $global30 > $global28 - 1 {
+		$global30 = $global28 - 1;
+		$global29 = $local1 - $global30;
+	}
+	if $global30 < 0 {
+		$global30 = 0;
+		$global29 = $local1;
+	}
+	$global31 = $param0 % $global26;
+	$local2 = $local0 - $global29;
+	if $local2 {
+		tween_object_2d(0xD96C8DC8h, -$global32 * $global29, 0, 6f, 0);
+		IconScroll_UpdateScrollBar(1);
+	}
+	set_user_input_lock_state(0);
+	if $param2 < 0 {
+		IconScroll_ExecTouchScroll();
+	}
+}
+
+IconScroll_MoveCheckLoop()
+{
+	while (true) {
+		object_2d_get_drag_delta($ctx0, $local0, $local1);
+		$local2 = run_engine_command(1031);
+		if $local2 != 0 {
+			object_2d_set_visibility2(0x9D5508ADh, 0);
+			$local3 = $global27 - $global28;
+			$local0 = $local0 + $local2;
+			if $local0 > 0 {
+				$local0 = 0;
+				run_engine_command(1030, 0);
+			}
+			if $local0 < -$global32 * $local3 {
+				$local0 = -$global32 * $local3;
+				run_engine_command(1030, 0);
+			}
+			object_2d_move(0xD96C8DC8h, $local0, $local1);
+			$local4 = math_abs((int)($local0 - $global32 / 2) / (int)$global32);
+			if $global29 < $local4 + 3 {
+				$global29 = $local4;
+			}
+			IconScroll_UpdateScrollBar(0);
+			yw2.seq.prog_menu_006c.Menu_SideScrollBarSetPosEx(0xC2BA543Ch, $global29, (float)(-($local0 + $global32 * $global29)) / (float)$global32);
+		} else if not ctrl_pen_is_on_main() {
+			if not object_2d_tween_is_not_over(0xD96C8DC8h) and (int)$local0 % $global32 {
+				$local3 = math_abs((int)($local0 - $global32 / 2) / (int)$global32);
+				if $global29 < $local3 + 3 {
+					$global29 = $local3;
+				}
+				if $global29 >= $local3 {
+					$global29 = $local3;
+				}
+			}
+		}
+		yield;
+	}
+}
+
+PenScroll_End()
+{
+	$local0 = get_user_input_lock_state();
+	set_user_input_lock_state(1);
+	object_2d_get_drag_delta(0xD96C8DC8h, $local1, $local2);
+	tween_object_2d(0xD96C8DC8h, -$global32 * $global29, $local2, 6f, 0);
+	while (object_2d_tween_is_not_over(0xD96C8DC8h));
+	IconScroll_UpdateScrollBar(0);
+	IconScroll_MatrixBtnSetFocus();
+}
+
+IconScroll_MatrixBtnSetFocus()
+{
+	yw2.seq.prog_menu_006c.Menu_MatrixBtnSetFocus($global29 + $global30, $global31);
+}
+
+cancel()
+{
+	print("CANCEL: pressed");
+	if $global34 == 2 {
+		print("CANCEL: ignored (error state)");
+		return 0;
+	}
+	$global34 = 1;
+	print("CANCEL: state set to 1");
+}
+
+ShowError($param0)
+{
+	$local0 = 0;
+	$local2 = run_engine_command(2008, $local0);
+	$local3 = 0;
+	if $local2 == 0 {
+		$local1 = string_get_by_texttype(0x865EB230h, 0xEF066D7Ah);
+		$local3 = 14;
+	}
+	if $local2 == 1 {
+		$local1 = string_get_by_texttype(0x865EB230h, 0x98015DECh);
+	}
+	if $local2 == 2 {
+		$local1 = string_get_by_texttype(0x865EB230h, 0x98015DECh);
+	}
+	if $local2 == 3 {
+		$local1 = string_get_by_texttype(0x865EB230h, 0x9F6C99F5h);
+	}
+	run_engine_command(2019, 0);
+	if $param0 and $local0 {
+		yield;
+		ShowAppletError($local0);
+	}
+	yw2.seq.prog_menu_006c.OpenInfoWinStrEx($local3, $local1, 0, 0, "no_jingle", 1, 1, 0);
+}
+
+WaitClose()
+{
+	print("WaitClose: entered");
+	print("WaitClose: before initial sub13021");
+	//$local0 = sub13021();
+	print("WaitClose: initial sub13021 returned");
+	if not sub13021() {
+		print("WaitClose: before cmd 2009");
+		log("WaitClose");
+		run_engine_command(2009);
+		print("WaitClose: cmd 2009 returned");
+	} else {
+		print("WaitClose: network already closed");
+	}
+	print("WaitClose: before close-state wait loop");
+	while (not sub13021());
+	print("WaitClose: finished");
+}
+
+Matting_SelectYN_Ex($param0, $param1, $param2, $param3, $param4, $param5, $param6, $param7, $param8)
+{
+	sub2190();
+	sub1115(0);
+	sub3011(0);
+	set_user_input_lock_state(1);
+	sub1122($param7);
+	call(0xA6FE1373h);
+	yw2.seq.prog_menu_006c.Common_SelectYN_Create($param0, $param1, $param2, $param3, "win_yn3_bg_blk", $param5, $param6);
+	set_user_input_lock_state(0);
+	while (yw2.seq.prog_menu_006c.Common_SelectYN_GetSel() < 0) {
+		if $param8 {
+			if sub21($param8) {
+				break;
+			}
+		}
+		yield;
+	}
+	set_user_input_lock_state(1);
+	sub2191();
+	return yw2.seq.prog_menu_006c.Common_SelectYN_GetSel();
+}
+
+Matching_Cancel()
+{
+	play_music4(3);
+	cancel();
+}
+
+SetStateInfoWin($param0, $param1)
+{
+	print("StateInfo: before create b_msgwin");
+	create_object_2d("b_msgwin", 1, 210, 29);
+	print("StateInfo: b_msgwin created");
+	if $param1 {
+		print("StateInfo: before cancel-window animation setup");
+		yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0xC1134AB4h, 0xD8750E72h, 0x1C6FBC86h, 0f, 0f);
+		print("StateInfo: cancel-window animation setup returned");
+	} else {
+		print("StateInfo: before window animation setup");
+		yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0xC1134AB4h, 0xD8750E72h, 0x3E44158Dh, 0f, 0f);
+		print("StateInfo: window animation setup returned");
+		object_2d_set_offset(0xC1134AB4h, -40, 0);
+	}
+	print("StateInfo: before create b_msg");
+	create_object_2d("b_msg", 1, 230, 29);
+	print("StateInfo: b_msg created");
+	print("StateInfo: before message setup");
+	yw2.seq.prog_common_011d.Common_MsgObjSetup_Ex2(0x21754A79h, 256, 0, 5, 16, 16, 0, 8, 0, 1, 1);
+	print("StateInfo: message setup returned");
+	set_object_2d_text(0x21754A79h, $param0);
+	object_2d_set_parent(0x21754A79h, "b_msgwin");
+	set_object_2d_opacity(0x21754A79h, 0f);
+	print("StateInfo: before create win_load");
+	create_object_2d("win_load", 1, 210, 29);
+	print("StateInfo: win_load created");
+	print("StateInfo: before spinner setup");
+	yw2.seq.prog_common_011d.Common_AnmObjSetup(0x516643E7h, 0xD8750E72h, 0x43C785B0h, 292, 156, 0f, 0f);
+	print("StateInfo: spinner setup returned");
+	if $param1 {
+		create_object_2d("obj_cansel", 1, 230, 29, 1, "Matching_Cancel", 0xA50DA5E6h, 0xB0337CF8h);
+		yw2.seq.prog_common_011d.Common_AnmClickSetup_Ex(0xDEB77C25h, 0xD8750E72h, 0, 1, 1, "Common_AnmClkNormal", "Common_AnmClkTouch", "Common_AnmClkClick");
+		sub5051(0xDEB77C25h, 1, 0, 0, 100, 40);
+		set_object_2d_opacity(0xDEB77C25h, 0f);
+	}
+	print("StateInfo: before sub5322");
+	sub5322(-1, 29, 1f, 0, 0);
+	print("StateInfo: finished");
+}
+
+EndStateInfoWin()
+{
+	if object_2d_is_exist("b_msgwin") {
+		sub5323(-1, 29, 0f, 5f, 0);
+		sub5310(-1, 29, 0);
+	}
+}
+
+CheckInet()
+{
+	if not sub13033() {
+		yw2.seq.prog_menu_006c.OpenInfoWinStrEx(0, string_get_by_texttype(0x865EB230h, 0x760F3CC0h), 0, 0, "no_jingle", 1, 1, 0);
+		return 0;
+	}
+	if not get_3ds_network_eula_accept_state() {
+		$local0 = get_current_bgm();
+		$local1 = get_current_mus();
+		smooth_end_bgm($local0, 10);
+		smooth_end_bgm($local1, 10);
+		set_3ds_network_eula_accept_state();
+		yield;
+		smooth_end_music($local0, 1f, 10);
+		smooth_end_music($local1, 1f, 10);
+	}
+	if not get_3ds_network_eula_accept_state() {
+		$local0 = 0;
+		if sub16554() == 10 or 0 {
+			$local0 = 14;
+		}
+		yw2.seq.prog_menu_006c.OpenInfoWinStrEx($local0, string_get_by_texttype(0x865EB230h, 0xE86BA963h), 0, 0, "no_jingle", 1, 1, 0);
+		return 0;
+	}
+	return 1;
+}
+
+ShowAppletError($param0)
+{
+	$local0 = get_current_bgm();
+	$local1 = get_current_mus();
+	smooth_end_bgm($local0, 10);
+	smooth_end_bgm($local1, 10);
+	sub11150($param0);
+	yield;
+	smooth_end_music($local0, 1f, 10);
+	smooth_end_music($local1, 1f, 10);
+}
+
+CreateMenuInfo()
+{
+	create_object_2d("infowin", 1, 140, 41);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x8B003FBEh, "mm_res_banm_skin", "info", 0f, 1f);
+	sub5006(0x8B003FBEh, 0);
+	create_object_2d("infomes", 1, 140, 41);
+	if get_game_locale() == "ko" {
+		yw2.seq.prog_common_011d.Common_MsgObjSetup_Ex3(0x55023ACDh, 256, 0, 6, 2, 2, -1, 0, 0, 1, 0, "#FNT_SML");
+	} else {
+		yw2.seq.prog_common_011d.Common_MsgObjSetup_Ex3(0x55023ACDh, 256, 0, 4, 2, 2, -1, 0, 0, 1, 0, "#FNT_SML");
+	}
+	object_2d_set_parent(0x55023ACDh, 0x8B003FBEh);
+	sub5006(0x55023ACDh, 0);
+}
+
+FadeMenuInfo($param0, $param1)
+{
+	set_object_2d_opacity_fade(0x8B003FBEh, $param0, $param1, 0);
+	set_object_2d_opacity_fade(0x55023ACDh, $param0, $param1, 0);
+}
+
+FriendList_DrawInit()
+{
+	for ($local0 = 0; $local0 < $global22; $local0++) {
+		object_2d_move($global5[$local0], -28f, 2f);
+		object_2d_set_scale($global5[$local0], 0.54545456f, 0.54545456f);
+	}
+}
+
+MenuList_FriendListUpdate($param0, $param1)
+{
+	for ($local3 = 0; $local3 < $global22; $local3++) {
+		$local4 = $local3 + $param1;
+		if $local3 >= $global22 - 1 {
+			$local4 = $local3 - $global22 + $param1;
+		}
+		if $local4 < 0 {
+			break;
+		}
+		if run_engine_command(2012, $local4, $local0, $local1) {
+			object_2d_set_visibility($global5[$local3], 1);
+			yw2.seq.prog_menu_006c.Menu_MedalIconImgSetupByCRC($global5[$local3], $local1);
+			sub5439($global5[$local3], 0x42FD8AC4h);
+			set_object_2d_text($global3[$local3], $local0);
+		} else {
+			object_2d_set_visibility($global5[$local3], 0);
+			delete_object_2d_text($global3[$local3]);
+		}
+	}
+}
+
+SethostTitle()
+{
+	yw2.seq.prog_common_011d.WaitBGBuild();
+	$local0 = get_img_width($global38);
+	$local1 = get_img_height($global38);
+	object_2d_set_img(0x20B042EEh, $global38, $local0 / 2, $local1 / 2);
+}
+
+SetguestTitle()
+{
+	yw2.seq.prog_common_011d.WaitBGBuild();
+	$local0 = get_img_width($global39);
+	$local1 = get_img_height($global39);
+	object_2d_set_img(0xDABF7F8Dh, $global39, $local0 / 2, $local1 / 2);
+}
+
+SetHostInfo($param0, $param1, $param2)
+{
+	$global36 = $param0;
+	set_object_2d_text(0xFA29DBF6h, $param0);
+	yw2.seq.prog_menu_006c.Menu_MedalIconImgSetupByCRC(0x3BB09F44h, $param1);
+	$local0 = $global38;
+	$global38 = BuildTitleRankImage(sub15250(1, $param2));
+	if $global38 != $local0 and $global39 != $local0 {
+		delete_xi($local0);
+	}
+	object_2d_set_pen_callback(0x20B042EEh, "SethostTitle");
+}
+
+SetGuestInfo($param0, $param1, $param2)
+{
+	$global37 = $param0;
+	set_object_2d_text(0x0026E695h, $param0);
+	yw2.seq.prog_menu_006c.Menu_MedalIconImgSetupByCRC(0xC1BFA227h, $param1);
+	$local0 = $global39;
+	$global39 = BuildTitleRankImage(sub15250(1, $param2));
+	if $global38 != $local0 and $global39 != $local0 {
+		delete_xi($local0);
+	}
+	object_2d_set_pen_callback(0xDABF7F8Dh, "SetguestTitle");
+}
+
+MatchingMenu_CreateObj($param0, $param1)
+{
+	create_object_2d("vs_win_l", 0, 140, 30);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x19F7397Eh, "MATMENU2_RES_A_ANM", 0x19F7397Eh, 0f, 1f);
+	yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x19F7397Eh, "vs_name_l", 0, 140, 30, 64, 16, 16, 0, 0, 6, 0, 0, 1, 0, 1, 1);
+	sub3544("MATMENU2_RES_A_ANM", 0x19F7397Eh, $local0, $local1);
+	create_object_2d("vs_title_l", 0, 140, 30);
+	sub5006(0x20B042EEh, 0);
+	object_2d_set_parent(0x20B042EEh, 0x19F7397Eh);
+	object_2d_move(0x20B042EEh, 73 - $local0, 95 - $local1);
+	create_object_2d("vs_icon_l", 0, 140, 30);
+	object_2d_move(0x3BB09F44h, 17 - $local0, 17 - $local1);
+	object_2d_set_scale(0x3BB09F44h, 0.54545456f, 0.54545456f);
+	object_2d_set_parent(0x3BB09F44h, 0x19F7397Eh);
+	create_object_2d("vs_win_r", 0, 140, 30);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0xE3F8041Dh, "MATMENU2_RES_A_ANM", 0xE3F8041Dh, 0f, 1f);
+	yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0xE3F8041Dh, "vs_name_r", 0, 140, 30, 64, 16, 16, 0, 0, 6, 0, 0, 1, 0, 1, 1);
+	sub3544("MATMENU2_RES_A_ANM", 0xE3F8041Dh, $local0, $local1);
+	create_object_2d("vs_title_r", 0, 140, 30);
+	sub5006(0xDABF7F8Dh, 0);
+	object_2d_set_parent(0xDABF7F8Dh, 0xE3F8041Dh);
+	object_2d_move(0xDABF7F8Dh, 327 - $local0, 95 - $local1);
+	create_object_2d("vs_icon_r", 0, 140, 30);
+	object_2d_move(0xC1BFA227h, 225 - $local0, 17 - $local1);
+	object_2d_set_scale(0xC1BFA227h, 0.54545456f, 0.54545456f);
+	object_2d_set_parent(0xC1BFA227h, 0xE3F8041Dh);
+	object_2d_set_offset(0xE3F8041Dh, 216, 0);
+	object_2d_set_offset(0x19F7397Eh, -216, 0);
+	create_object_2d("vs_rule", 0, 140, 30);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x42BD6ECAh, "MATMENU2_RES_A_ANM", 0x006925F9h, 0f, 1f);
+	if $param0 == 2 {
+		yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x42BD6ECAh, "MATMENU2_RES_A_ANM", 0x776E156Fh, 0f, 1f);
+	}
+	if $param0 == 3 {
+		yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x42BD6ECAh, "MATMENU2_RES_A_ANM", 0xEE6744D5h, 0f, 1f);
+	}
+	object_2d_set_offset(0x42BD6ECAh, 0f, 120);
+	if not $param1 {
+		SetGuestInfo(get_player_name(), sub15950(0, -1), sub15250(0));
+		yw2.seq.prog_menu_006c.Menu_AnmObjChildSetup(0xE3F8041Dh, "rankup", 0, 140, 30, "MATMENU2_RES_A_ANM", 0x06080259h, 0, -$local0, -$local1);
+		object_2d_set_offset(0xCE4C0BEAh, 216, 0);
+	} else {
+		sub3544("MATMENU2_RES_A_ANM", 0x19F7397Eh, $local0, $local1);
+		SetHostInfo(get_player_name(), sub15950(0, -1), sub15250(0));
+		yw2.seq.prog_menu_006c.Menu_AnmObjChildSetup(0x19F7397Eh, "rankup", 0, 140, 30, "MATMENU2_RES_A_ANM", 0xFC073F3Ah, 0, -$local0, -$local1);
+		object_2d_set_offset(0xCE4C0BEAh, -216, 0);
+		yw2.seq.prog_menu_006c.Menu_MedalIconImgSetupByCRC(0x3BB09F44h, sub15950(0, -1));
+	}
+	create_object_2d("f_vs", 0, 160, 30);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm("f_vs", "MATMENU2_RES_A_ANM", 0xE880E0B8h, 0f, 1f);
+	object_2d_set_offset(0xE880E0B8h, 0, -152);
+	object_2d_set_tint_animated(0xCE4C0BEAh, 3f, 3f, 3f, 40, 33);
+}
+
+BuildTitleRankImage($param0)
+{
+	$local0 = format("vs_rank%02d_<LG>", $param0);
+	$local1 = format("vs_rank%02d_<LG>", $param0);
+	if not xi_is_exist($local0) {
+		load_xi2($local0, format("data/menu/vs_rank/%s", $local1));
+	}
+	return $local0;
+}
+
+matmenu_listinit()
+{
+	$global40 = new[81];
+	$global40[0] = 0xC5B03C13h;
+	$global40[1] = 0x4DD50387h;
+	$global40[2] = 0xFF19A031h;
+	$global40[3] = 0x881E90A7h;
+	$global40[4] = 0x6610F18Bh;
+	$global40[5] = 0xEC9AF46Ch;
+	$global40[6] = 0x534B5710h;
+	$global40[7] = 0x54269309h;
+	$global40[8] = 0xBD45363Ch;
+	$global40[9] = 0x74A55E65h;
+	$global40[10] = 0x46933CE7h;
+	$global40[11] = 0xCC193900h;
+	$global40[12] = 0x2217582Ch;
+	$global40[13] = 0xFE2F5B82h;
+	$global40[14] = 0x257A9C35h;
+	$global40[15] = 0x51CE01B9h;
+	$global40[16] = 0xBFC06095h;
+	$global40[17] = 0xE2417C5Eh;
+	$global40[18] = 0x63F8633Bh;
+	$global40[19] = 0x6495A722h;
+	$global40[20] = 0xE97266DCh;
+	$global40[21] = 0x077C07F0h;
+	$global40[22] = 0x05F95159h;
+	$global40[23] = 0xDB44045Eh;
+	$global40[24] = 0xFBC7C932h;
+	$global40[25] = 0xC9F1ABB0h;
+	$global40[26] = 0xBAC053EAh;
+	$global40[27] = 0x437BAE57h;
+	$global40[28] = 0xAD75CF7Bh;
+	$global40[29] = 0x21B08B5Bh;
+	$global40[30] = 0x330524B5h;
+	$global40[31] = 0x1386E9D9h;
+	$global40[32] = 0xFD8888F5h;
+	$global40[33] = 0x1CD0A2EBh;
+	$global40[34] = 0x2EE6C069h;
+	$global40[35] = 0xE0848325h;
+	$global40[36] = 0x0E8AE209h;
+	$global40[37] = 0xD2B2E1A7h;
+	$global40[38] = 0xA724F9F5h;
+	$global40[39] = 0xB591561Bh;
+	$global40[40] = 0x3C542144h;
+	$global40[41] = 0x3EE4FBDDh;
+	$global40[42] = 0x866171EDh;
+	$global40[43] = 0x6F02D4D8h;
+	$global40[44] = 0x88BAF9DFh;
+	$global40[45] = 0xC920E72Ah;
+	$global40[46] = 0xE7346AC3h;
+	$global40[47] = 0x0E57CFF6h;
+	$global40[48] = 0xA4B6A6B2h;
+	$global40[49] = 0x88F63168h;
+	$global40[50] = 0x11FF60D2h;
+	$global40[51] = 0x66F85044h;
+	$global40[52] = 0xF89CC5E7h;
+	$global40[53] = 0x8F9BF571h;
+	$global40[54] = 0x1692A4CBh;
+	$global40[55] = 0x6195945Dh;
+	$global40[56] = 0xF12A89CCh;
+	$global40[57] = 0x862DB95Ah;
+	$global40[58] = 0xE6EA30BFh;
+	$global40[59] = 0x91ED0029h;
+	$global40[60] = 0x08E45193h;
+	$global40[61] = 0x7FE36105h;
+	$global40[62] = 0xE187F4A6h;
+	$global40[63] = 0x9680C430h;
+	$global40[64] = 0x0F89958Ah;
+	$global40[65] = 0x788EA51Ch;
+	$global40[66] = 0xE831B88Dh;
+	$global40[67] = 0xA3DB62ABh;
+	$global40[68] = 0xE9EFE2F1h;
+	$global40[69] = 0xC2C2B132h;
+	$global40[70] = 0xE493B9B4h;
+	$global40[71] = 0x8DF60217h;
+	$global40[72] = 0x272E8606h;
+	$global40[73] = 0x9AAB3F49h;
+	$global40[74] = 0x25A7B1CAh;
+	$global40[75] = 0xCCC414FFh;
+	$global40[76] = 0x6DBE6F24h;
+	$global40[77] = 0xB33AD776h;
+	$global40[78] = 0x5A14A2FDh;
+	$global40[79] = 0x8F7C4D5Ch;
+	$global40[80] = 0xDC29C047h;
+	$global40[81] = 0xD9F39004h;
+}
+
+SelectMapList()
+{
+	$global41 = 0;
+	$local0 = create_object_2d("stagename_bg", 1, 140, 43);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm($local0, "MATMENU2_RES_B_ANM", "stagename_bg", 0f, 1f);
+	if get_game_locale() == "ko" {
+		yw2.seq.prog_menu_006c.Menu_MsgObjSmallChildSetup($local0, "stagename", 1, 140, 43, 64, 16, 16, 0, 0, 1, 0, 0, 1, 0, 1, 1);
+	} else {
+		yw2.seq.prog_menu_006c.Menu_MsgObjSmallChildSetup($local0, "stagename", 1, 140, 43, 64, 16, 16, 0, 0, 0, 0, 0, 1, 0, 1, 1);
+	}
+	IconScroll_SetupParam(41, 2, 4, 64f, 64f);
+	$local1 = format("comm_vs_d00_%s", get_game_locale());
+	IconScroll_CreateScrollObject("MATMENU2_RES_B_ANM", "stage_scroll_bg", $local1, 43, "scroll_icon_l", "scroll_icon_r", 0, 76, 320, 150, 240, 4, 8, 4, 272);
+	IconScroll_SetupMatrix(43, "MATMENU2_RES_B_ANM", "btn_stage");
+	IconScroll_ScrollArrowSetOfs(0, 24);
+	sub5322(1, 43, 1f);
+	$local2 = create_object_2d("mrg_map", 1, 160, 43);
+	object_2d_set_texture($local2, "MATMENU2_RES_B_ANM");
+	sub5006($local2, 0);
+	sub3544("MATMENU2_RES_B_ANM", 0xC36F88B6h, $local3, $local4);
+	object_2d_move($local2, $local3, $local4);
+	init_img_container($local2, 84);
+	$local5 = -1;
+	$local6 = new[82];
+	$local7 = 0;
+	$local9 = 0;
+	for (; $local7 < 41; $local7++) {
+		for ($local8 = 0; $local8 < 2; $local8++) {
+			$local10 = $local7 * 2 + $local8;
+			$local11 = format("icon_scroll_btn%02d", $local10);
+			$local12 = crc32($local11);
+			$local13 = $local7 * 64f;
+			$local14 = $local8 * 64f;
+			yw2.seq.prog_menu_006c.Menu_CreateMatrixBtnPushLinkOff($local7, $local8, $local11, "MATMENU2_RES_B_ANM", 140, 43, 1, "MapDecide", 2, "btn_stage", 0, 0, -2, -2, 60, 60, 1f);
+			yw2.seq.prog_common_011d.Common_AnmClickSetup_Ex($local12, "MATMENU2_RES_B_ANM", 0f, 1, 1, "Menu_MapBtnNormal", "Menu_MapBtnTouch", "Menu_MapBtnClick");
+			object_2d_set_offset($local11, $local13, $local14);
+			
+			$local15 = $global40[$local10];
+			
+			attach_sprite_img($local2, $local15, $local13, $local14, $local9);
+			set_object_2d_property($local12, 1, $local9);
+			$local9++;
+			if $local5 >= 0 {
+				$local6[$local5] = $global40[$local10];
+			}
+			$local5++;
+			
+			object_2d_set_parent($local11, 0xD96C8DC8h);
+		}
+	}
+	finalize_sprite_container($local2);
+	object_2d_set_parent($local2, 0xD96C8DC8h);
+	yw2.seq.prog_menu_006c.Menu_MatrixBtnSetFocusIndex(0);
+	call(0x5B6476D7h);
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixDecideBtn("vs_decide", 200, 1, "mm_res_banm", 1, "btn_a_on", "btn_a_off", "btn_a_gr_off");
+	yw2.seq.prog_menu_006c.Menu_SetCallDecideSeq("MatchingMen_CallDecideSeq");
+	yw2.seq.prog_menu_006c.CreateMenuBtnEx2("vs_back", 200, 1, "mm_res_banm", "btn_b_on", "btn_b_off", "cancel", 1, 3, 7, 0, 0, 0, 76, 32, "btn_b_gr_off");
+	yield;
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStateCtrl(1);
+	set_object_2d_text(0x103A3B72h, string_get_by_texttype(0x865EB230h, 0x6AD42FFAh));
+	set_user_input_lock_state(0);
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStateCtrl(0);
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0x0299879Bh, 0);
+	while ($global41 == 0 and $global34 != 1);
+	set_user_input_lock_state(1);
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStateCtrl(1);
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0x0299879Bh, 1);
+	if $global41 == 0xC5B03C13h {
+		$local10 = random($local5);
+		$global41 = $local6[$local10];
+	}
+	run_engine_command(2022, $global41);
+	sub5310(1, 43);
+}
+
+MatchingMen_CallDecideSeq($param0, $param1)
+{
+	set_user_input_lock_state($ctx4);
+	if $param1 == 1 {
+		if $ctx9 {
+			set_object_2d_texture_animated($ctx0, $ctx9);
+			sub5252($ctx0);
+			sub3573(0xE5779991h, $ctx1, 0f, 2f);
+			yw2.seq.prog_menu_006c.__SetChildObjOffsetY($ctx0, run_engine_command(1009));
+			yw2.seq.prog_common_011d.WaitFrame(5f);
+		}
+		set_object_2d_texture_animated($ctx0, $ctx8);
+		sub5252($ctx0);
+		sub3573(0xE5779991h, $ctx1, 0f, 0f);
+		yw2.seq.prog_menu_006c.__SetChildObjOffsetY($ctx0, 0);
+	}
+	yw2.seq.prog_menu_006c.Menu_MatrixDefaultDecideSeq($param0, $param1);
+}
+
+Menu_MapBtnNormal()
+{
+	if $ctx1 >= 0 {
+		sub3573(0xE5779991h, $ctx1, 0f, 0f);
+	}
+	yw2.seq.prog_menu_006c.Menu_MatrixNormal();
+}
+
+Menu_MapBtnTouch()
+{
+	yw2.seq.prog_menu_006c.Menu_MatrixTouch();
+	if $ctx1 >= 0 {
+		if crc32(sub5621($ctx0)) == $ctx9 {
+			sub3573(0xE5779991h, $ctx1, 0f, 2f);
+		}
+	}
+	IconScroll_ExecTouchScroll();
+}
+
+Menu_MapBtnClick()
+{
+	if $ctx1 >= 0 {
+		sub3573(0xE5779991h, $ctx1, 0f, 0f);
+	}
+	yw2.seq.prog_menu_006c.Menu_MatrixClick();
+}
+
+IconScroll_UpdateSelect($param0, $param1, $param2, $param3, $param4)
+{
+	// $param0 < 2 or $param0 >= 68 or get_global_bit_flag($global40[$param0])
+	if true {
+		set_object_2d_text(0x11B85540h, string_get_by_texttype(0x865EB230h, $global40[$param0]));
+		yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0x0299879Bh, 0);
+	} else {
+		set_object_2d_text(0x11B85540h, string_get_by_texttype(0x865EB230h, 0x9D62C645h));
+		yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0x0299879Bh, 1);
+	}
+}
+
+MapDecide()
+{
+	$local0 = run_engine_command(1008);
+	$global41 = $global40[$local0];
+}
+
+SelectBack()
+{
+	$global35 = 3;
+}
+
+SelectRule()
+{
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnSetup(1, 3, 1, "Rule_Select", 2);
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixBtnPushLinkOff(0, 0, "objselect1", "mm_res_banm", 140, 30, 1, "SelectRuleFree", 2, "select", 0, 0, -128, -19, 256, 42, 1f);
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixBtnPushLinkOff(0, 1, "objselect2", "mm_res_banm", 140, 30, 1, "SelectRuleLvSame", 2, "select", 0, 0, -128, -19, 256, 42, 1f);
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixBtnPushLinkOff(0, 2, "objselect3", "mm_res_banm", 140, 30, 1, "SelectRuleOfficial", 2, "select", 0, 0, -128, -19, 256, 42, 1f);
+	if get_game_locale() == "ko" {
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x75472249h, "msgselect1", 1, 140, 30, 64, 16, 16, 0, 0, 1, string_get_by_texttype(0x865EB230h, 0x354E38E7h), 0, 1, 0, 1, 1);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0xEC4E73F3h, "msgselect2", 1, 140, 30, 64, 16, 16, 0, 0, 1, string_get_by_texttype(0x865EB230h, 0x42490871h), 0, 1, 0, 1, 1);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x9B494365h, "msgselect3", 1, 140, 30, 64, 16, 16, 0, 0, 1, string_get_by_texttype(0x865EB230h, 0xDC2D9DD2h), 0, 1, 0, 1, 1);
+	} else {
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x75472249h, "msgselect1", 1, 140, 30, 64, 16, 16, 0, 0, 0, string_get_by_texttype(0x865EB230h, 0x354E38E7h), 0, 1, 0, 1, 1);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0xEC4E73F3h, "msgselect2", 1, 140, 30, 64, 16, 16, 0, 0, 0, string_get_by_texttype(0x865EB230h, 0x42490871h), 0, 1, 0, 1, 1);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x9B494365h, "msgselect3", 1, 140, 30, 64, 16, 16, 0, 0, 0, string_get_by_texttype(0x865EB230h, 0xDC2D9DD2h), 0, 1, 0, 1, 1);
+	}
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixDecideBtn("select_decide", 200, 1, "mm_res_banm", 1, "btn_a_on", "btn_a_off", "btn_a_gr_off");
+	yw2.seq.prog_menu_006c.CreateMenuBtnEx2("select_back", 200, 1, "mm_res_banm", "btn_b_on", "btn_b_off", "SelectBack", 1, 3, 7, 0, 0, 0, 76, 32, "btn_b_gr_off");
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0xC5F1C9DBh, 0);
+	yw2.seq.prog_menu_006c.Menu_MatrixBtnSetFocusIndex(0);
+	set_object_2d_text(0x55023ACDh, string_get_by_texttype(0x865EB230h, 0xED12C4ADh));
+	FadeMenuInfo(1f, 14f);
+	object_2d_set_offset(0xEC4E73F3h, 0, 44);
+	object_2d_set_offset(0x9B494365h, 0, 88);
+	sub5322(1, 30, 0f);
+	sub5323(1, 30, 1f, 14f, 0);
+	set_object_2d_animation_smooth(0x0D0276B3h, 0f, 0f, 14f, 2);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	set_user_input_lock_state(0);
+	$global42 = 0;
+	while ($global42 == 0 and $global35 != 3);
+	set_user_input_lock_state(1);
+	sub5323(-1, 30, 0f, 14f, 0);
+	FadeMenuInfo(0f, 14f);
+	if 3 == $global35 {
+		set_object_2d_animation_smooth(0x0D0276B3h, -400, 0f, 14f, 1);
+		yw2.seq.prog_common_011d.WaitFrame(14f);
+		sub5310(1, 30);
+		return 0;
+	}
+	run_engine_command(2024, $global42);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	sub5310(1, 30);
+}
+
+SelectRuleFree()
+{
+	$global42 = 1;
+}
+
+SelectRuleLvSame()
+{
+	$global42 = 2;
+}
+
+SelectRuleOfficial()
+{
+	if sub15353(0) {
+		spawn_coroutine(0xC01C7028h);
+		return 0;
+	}
+	if not sub15353(2) {
+		spawn_coroutine(0xED34C3E6h);
+		return 0;
+	}
+	$global42 = 3;
+}
+
+ShowErrorOfficialParty()
+{
+	yw2.seq.prog_menu_006c.OpenInfoWinStrEx(0, string_get_by_texttype(0x865EB230h, 0x0665C84Fh), 0, 0, "no_jingle", 1, 1, 0);
+	set_user_input_lock_state(0);
+}
+
+ShowErrorOfficialParty_IsNotClearRule()
+{
+	yw2.seq.prog_menu_006c.OpenInfoWinStrEx(0, string_get_by_texttype(0x865EB230h, 0x96DAD5DEh), 0, 0, "no_jingle", 1, 1, 0);
+	set_user_input_lock_state(0);
+}
+
+Rule_Select($param0, $param1, $param2)
+{
+	if $param2 == 0 or $param2 == 1 {
+		return 0;
+	}
+	if $param2 >= 0 {
+		yw2.seq.prog_menu_006c.Menu_MatrixBtnSelectPlaySE();
+	}
+	if $param0 == 0 {
+		set_object_2d_text(0x103A3B72h, string_get_by_texttype(0x865EB230h, 0x857439FFh));
+		set_object_2d_text(0xCFBE56F9h, string_get_by_texttype(0x865EB230h, 0xAB2AAD44h));
+		set_object_2d_text(0x21B037D5h, string_get_by_texttype(0x865EB230h, 0x4524CC68h));
+		return 0;
+	}
+	if $param0 == 1 {
+		set_object_2d_text(0x103A3B72h, string_get_by_texttype(0x865EB230h, 0x1C7D6845h));
+		set_object_2d_text(0xCFBE56F9h, string_get_by_texttype(0x865EB230h, 0xAB2AAD44h));
+		set_object_2d_text(0x21B037D5h, string_get_by_texttype(0x865EB230h, 0xD59BD1F9h));
+		return 0;
+	}
+	if $param0 == 2 {
+		set_object_2d_text(0x103A3B72h, string_get_by_texttype(0x865EB230h, 0x6B7A58D3h));
+		set_object_2d_text(0xCFBE56F9h, string_get_by_texttype(0x865EB230h, 0xDC2D9DD2h));
+		set_object_2d_text(0x21B037D5h, string_get_by_texttype(0x865EB230h, 0xD59BD1F9h));
+		return 0;
+	}
+}
+
+BattleStart()
+{
+	if $global34 == 2 {
+		return 0;
+	}
+	set_user_input_lock_state(1);
+	bright_fade(1, -1f, 30);
+	while (is_bright_fade_not_over(1));
+	$local0 = play_music2("tr0015");
+	object_2d_set_visibility("mm_obj_abg", 0);
+	sub3704("sy2101_01a0", "data/eff/sy2101_01a0/sy2101_01a0");
+	play_music4("sy0078");
+	object_2d_set_tint_animated(0xE880E0B8h, 2f, 2f, 2f, 8, 2);
+	object_2d_set_scale_animated(0xE880E0B8h, 1.5f, 1.3f, 1.5f, 8, 2);
+	sub5268(0xE880E0B8h, -8, 8, 2);
+	yw2.seq.prog_common_011d.WaitFrame(8);
+	object_2d_set_tint_animated(0xE880E0B8h, 1f, 1f, 1f, 20, 2);
+	object_2d_set_scale_animated(0xE880E0B8h, 1f, 1f, 1f, 20, 2);
+	sub5268(0xE880E0B8h, 0, 20, 2);
+	yw2.seq.prog_common_011d.WaitFrame(30);
+	yw2.seq.prog_common_011d.WaitBGBuild();
+	smooth_end_bgm(get_current_bgm(), 30f);
+	smooth_end_music($local0);
+	create_object_2d2("BattleExScreen", 0, 130, 0);
+	attach_object_2d_model(0xC14965CFh, 0x1D00A4F7h);
+	sub5852(0xC14965CFh, 0x8F8F1930h);
+	set_object_2d_animation_smooth(0x19F7397Eh, -16, 0, 15, 2);
+	set_object_2d_animation_smooth(0xE3F8041Dh, 16, 0, 15, 2);
+	yw2.seq.prog_common_011d.WaitFrame(65);
+	set_object_2d_animation_smooth(0x19F7397Eh, -216, 0, 150, 1);
+	set_object_2d_animation_smooth(0xE3F8041Dh, 216, 0, 150, 1);
+	yw2.seq.prog_common_011d.WaitFrame(30);
+	object_2d_set_scale_animated(0xE880E0B8h, 2.5f, 2.5f, 2.5f, 120, 1);
+	set_object_2d_opacity_fade(0xE880E0B8h, 0f, 120, 0);
+	sub5268(0xE880E0B8h, -16, 120, 1);
+	yw2.seq.prog_common_011d.WaitFrame(120);
+	fade_out_music($local0, 30f);
+	if $global34 == 2 {
+		return 0;
+	}
+	set_object_2d_priority(0xC14965CFh, 210);
+	if 9310 == $ctx0 {
+		yw2.seq.prog_common_011d.WaitFrame(300);
+		object_2d_delete(0xC14965CFh);
+		delete_model(0x1D00A4F7h);
+		sub2102();
+		while (1);
+	} else {
+		$local1 = run_engine_command(2023, $local2, $local3);
+		if $local3 == 1 {
+			$local3 = 5;
+		}
+		if $local3 == 0 {
+			$local3 = 1;
+		}
+		log("CMND_GET_BATTLE_MAP", $local1, $local2, $local3);
+		sub14052($local3, 0, 0, 1);
+		sub14042($local2, 0, 0, 0);
+		load_battle_ev(0xEBC4069Ah, $local1);
+		return 1;
+	}
+}
+
+PlayStrmSE()
+{
+	$local0 = play_music3("tr0055");
+	smooth_end_music($local0);
+}
+
+SetErr()
+{
+	$global34 = 2;
+}
+
+SetState($param0)
+{
+	if $global34 == 1 or $global34 == 2 {
+		return 0;
+	}
+	$global34 = $param0;
+}
+
+MatchingMenu()
+{
+	print("MM: entered");
+	set_user_input_lock_state(1);
+	$global34 = 0;
+	$global45 = 0;
+	$global47 = 0;
+	$local0 = play_music("M35_MENU", 90);
+	$local1 = get_current_mus();
+	fade_out_music($local1, 90);
+	smooth_end_music($local0, 1, 0f);
+	if not img_is_exist("mm_res_aanm") {
+		yw2.seq.prog_menu_006c.Menu_BgbuildAnmByGameData("mm_res_aanm", "data/menu/mm_top_u00_<LG><GENDER>");
+	}
+	if not img_is_exist("mm_res_banm") {
+		yw2.seq.prog_menu_006c.Menu_BgbuildAnmByGameData("mm_res_banm", "data/menu/mm_top_d00_<LG><GENDER>");
+	}
+	if not img_is_exist("mm_res_aanm_skin") {
+		yw2.seq.prog_menu_006c.Menu_BgbuildAnmByGameData("mm_res_aanm_skin", "data/menu/mm_top_us00<SKIN>");
+	}
+	if not img_is_exist("mm_res_banm_skin") {
+		yw2.seq.prog_menu_006c.Menu_BgbuildAnmByGameData("mm_res_banm_skin", "data/menu/mm_top_ds00<SKIN>_<LG>");
+	}
+	if not xi_is_exist("mm_res_face_icon") {
+		load_xi("mm_res_face_icon", "data/menu/face_icon/face_icon");
+	}
+	yw2.seq.prog_menu_006c.Menu_BgbuildAnmByGameData("MATMENU2_RES_B_ANM", "data/menu/comm_vs_d00_<LG>");
+	load_anm_by_filepath("MATMENU2_RES_A_ANM", "data/menu/comm_vs_u00_<LG>");
+	yield;
+	load_img("anm_bustup_koushiki", sub13656(0x06D5BB44h, 0));
+	BuildTitleRankImage(sub15250(1));
+	print("MM: menu resources loaded");
+	matmenu_listinit();
+	yw2.seq.menu.MainMenu_009g.MenuMain_FadeOutAndDelete(-1, 1);
+	yw2.seq.prog_common_011d.WaitBGBuild();
+	sub3430("mm_res_face_icon", 3);
+	yw2.seq.prog_menu_006c.MenuMain_BGCreate();
+	RankingBattle_KPSetup();
+	yw2.seq.prog_common_011d.CreateTalkWin_A(0xC7ECD020h, 1, 22);
+	set_object_2d_text(0x8A5D1CE6h, sub13650(0x06D5BB44h));
+	create_object_2d("tlk_bu", 0, 130, 22);
+	sub5006(0x81D0E121h, 0);
+	set_object_2d_opacity(0x81D0E121h, 0f);
+	object_2d_set_texture(0x81D0E121h, "anm_bustup_koushiki");
+	set_object_2d_texture_animated(0x81D0E121h, "01_01_普");
+	object_2d_move(0x81D0E121h, 288, 40);
+	sub5322(-1, 22, 0f);
+	set_object_2d_text(0x103A3B72h, string_get_by_texttype(0x865EB230h, 0x6DB9EBE3h));
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixDecideBtn("select_decide", 200, 1, "mm_res_banm", 1, "btn_a_on", "btn_a_off", "btn_a_gr_off");
+	yw2.seq.prog_menu_006c.CreateMenuBtnEx2("select_back", 200, 1, "mm_res_banm", "btn_b_on", "btn_b_off", "SelectBack", 1, 3, 7, 0, 0, 0, 76, 32, "btn_b_gr_off");
+	CreateMenuInfo();
+	FadeMenuInfo(0, 0);
+	print("MM: main menu ready");
+"#SelectMenu":
+	SelectMenu();
+	if 3 == $global35 {
+		sub5323(-1, 22, 0f, 20f, 0);
+		FadeMenuInfo(0f, 20f);
+		sub14820();
+		sub14819();
+		smooth_end_music(get_current_bgm(), 1f, 0);
+		smooth_end_music(get_current_mus(), 1f, 0);
+		yw2.seq.prog_menu_006c.MenuMain_TitleScreenOut(-1, 30);
+		return 0;
+	}
+	$global43 = 0;
+"#SelectMode":
+	$global34 = 0;
+	print("MM: opening mode selection");
+	SelectMode();
+	print("MM: mode selection returned");
+	if 3 == $global35 {
+		goto "#SelectMenu"h;
+	}
+	if 20 == $global35 {
+	"#SelectLocal":
+		SelectLocal();
+		if 3 == $global35 {
+			goto "#SelectMode"h;
+		}
+	}
+	if 1 == $global35 {
+	"#SelectRule":
+		SelectRule();
+		if 3 == $global35 {
+			goto "#SelectLocal"h;
+		}
+		sub2190();
+		yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStatePush();
+		object_2d_set_visibility(0xDDB91B09h, 0);
+		object_2d_set_visibility(0xC5F1C9DBh, 0);
+		SelectMapList();
+		yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStatePop();
+		sub2191();
+		if $global34 == 1 {
+			$global34 = 0;
+			goto "#SelectRule"h;
+		}
+	}
+	sub2190();
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStatePush();
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0xDDB91B09h, 1);
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0xC5F1C9DBh, 1);
+	$global45 = 0;
+	$global46 = 1;
+	if $global35 == 1 or $global35 == 2 {
+		print("MM: online mode selected");
+		$local2 = 0;
+		print("MM: creating online objects");
+		MatchingMenu_CreateObj($global42, $global35 == 1);
+		print("MM: online objects ready");
+		print("MM: checking network state");
+		if sub11101() {
+			print("MM: requesting network init");
+			sub11102();
+			print("MM: waiting for network ready");
+			while (not sub11103()) {
+				yield;
+			}
+			print("MM: network ready");
+		} else {
+			print("MM: sub11101 returned false");
+		}
+		print("MM: running engine cmd 2000");
+		run_engine_command(2000, 0x00000002h, 0);
+		print("MM: cmd 2000 returned");
+		yield;
+		print("MM: resumed after setup yield");
+		if $global34 != 2 {
+			if $global35 == 1 {
+				print("MM: entering HostMain");
+				HostMain();
+				print("MM: HostMain returned");
+			}
+			if $global35 == 2 {
+				print("MM: entering GuestMain");
+				GuestMain();
+				print("MM: GuestMain returned");
+			}
+		} else {
+			set_object_2d_animation_smooth(0x0D0276B3h, -400, 0f, 14f, 1);
+		}
+	}
+	if $global35 == 21 {
+		print("MM: entering FriendMain");
+		$local2 = 1;
+		MatchingMenu_CreateObj($global42, 1);
+		if not object_2d_is_exist(0x9B4FB948h) {
+			create_object_2d("title_friend", 0, 110, 1);
+			object_2d_set_offset(0x9B4FB948h, -400, 0);
+			yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x9B4FB948h, "MATMENU2_RES_A_ANM", 0xA900D752h, 0f, 1f);
+			if get_game_locale() == "ko" {
+				yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x9B4FB948h, "msgfriend", 0, 110, 1, 64, 16, 16, 0, 0, 10, $global36, 0, 1, 0, 1, 0);
+			} else {
+				yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x9B4FB948h, "msgfriend", 0, 110, 1, 64, 16, 16, 0, 0, 8, $global36, 0, 1, 0, 1, 0);
+			}
+		}
+		FriendMain();
+		print("MM: FriendMain returned");
+	}
+	if $global35 == 22 {
+		print("MM: entering RandomMain");
+		$local2 = 1;
+		RandomMain();
+		print("MM: RandomMain returned");
+		RankingBattle_KPOut();
+	}
+	print("MM: shared cleanup entered");
+	if $global34 == 2 {
+		print("MM: showing error");
+		EndStateInfoWin();
+		ShowError($local2);
+	}
+	print("MM: cleanup sub15467");
+	sub15467(0, 1);
+	print("MM: cleanup sub15376");
+	sub15376();
+	yw2.seq.prog_menu_006c.MenuBtn_MoveIn("select_decide");
+	yw2.seq.prog_menu_006c.MenuBtn_MoveIn("select_back");
+	print("MM: checking network close state");
+	if not sub13021() {
+		print("MM: requesting network close (2009)");
+		run_engine_command(2009);
+	}
+	print("MM: waiting for select animation");
+	while (object_2d_move_animation_is_not_over("select_decide"));
+	print("MM: select animation finished");
+	print("MM: waiting for sub13021");
+	while (not sub13021());
+	print("MM: network close confirmed");
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStatePop();
+	print("MM: button state popped");
+	sub2191();
+	print("MM: cleanup complete");
+	delete_model(0x1D00A4F7h);
+	object_2d_delete(0xC14965CFh);
+	yw2.seq.prog_common_011d.BrightFadeAllN(5f);
+	smooth_end_music($local0, 1, 60f);
+	goto "#SelectMode"h;
+}
+
+SelectMenu()
+{
+	set_object_2d_text(0x55023ACDh, string_get_by_texttype(0x865EB230h, 0xDACC349Fh));
+	MenuTop_CreateObj();
+	sub5322(-1, 30, 0f);
+	sub5344(0, 0);
+	sub5323(-1, 22, 1f, 20f, 0);
+	FadeMenuInfo(1f, 20f);
+	yw2.seq.prog_menu_006c.MenuMain_TitleIn(30, "title_comm_vs");
+	yw2.seq.prog_menu_006c.MenuMain_CommonBtnSetActv(0);
+	yw2.seq.prog_common_011d.BrightFadeAllN(5f);
+	set_user_input_lock_state(0);
+	$global35 = 0;
+	while ($global35 == 0);
+	set_user_input_lock_state(1);
+	if 3 == $global35 {
+		return 0;
+	}
+	FadeMenuInfo(0f, 14f);
+	sub5323(-1, 30, 0f, 14f, 0);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	sub5310(-1, 30);
+}
+
+MenuTop_CreateObj()
+{
+	create_object_2d("title_bg", 0, 110, 30);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x70620FCCh, "MATMENU2_RES_A_ANM", 0x1ED91FCAh, 0f, 1f);
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnSetup(1, 2, 1, "Mode_Select1", 2);
+	if get_global_bit_flag(0x5EDE5FB0h) {
+		yw2.seq.prog_menu_006c.Menu_CreateMatrixBtnPushLinkOff(0, 0, "objselect1", "mm_res_banm", 140, 30, 1, "SelectBattle", 2, "select", 0, 0, -128, -19, 256, 42, 1f);
+	} else {
+		yw2.seq.prog_menu_006c.Menu_CreateMatrixBtnPushLinkOff(0, 0, "objselect1", "mm_res_banm", 140, 30, 1, "SelectBattle", 2, "select_gr", 0, 0, -128, -19, 256, 42, 1f);
+	}
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixBtnPushLinkOff(0, 1, "objselect2", "mm_res_banm", 140, 30, 1, "SelectMedal", 2, "select", 0, 0, -128, -19, 256, 42, 1f);
+	if get_game_locale() == "ko" {
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x75472249h, "msgselect1", 1, 140, 30, 64, 16, 16, 0, 0, 1, string_get_by_texttype(0x865EB230h, 0x5C3FFD29h), 0, 1, 0, 1, 1);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0xEC4E73F3h, "msgselect2", 1, 140, 30, 64, 16, 16, 0, 0, 1, string_get_by_texttype(0x865EB230h, 0xCC80E0B8h), 0, 1, 0, 1, 1);
+	} else {
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x75472249h, "msgselect1", 1, 140, 30, 64, 16, 16, 0, 0, 0, string_get_by_texttype(0x865EB230h, 0x5C3FFD29h), 0, 1, 0, 1, 1);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0xEC4E73F3h, "msgselect2", 1, 140, 30, 64, 16, 16, 0, 0, 0, string_get_by_texttype(0x865EB230h, 0xCC80E0B8h), 0, 1, 0, 1, 1);
+	}
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixDecideBtn("select_decide", 200, 1, "mm_res_banm", 1, "btn_a_on", "btn_a_off", "btn_a_gr_off");
+	yw2.seq.prog_menu_006c.Menu_MatrixBtnSetFocusIndex(0);
+	object_2d_set_offset(0x75472249h, 0, 23);
+	object_2d_set_offset(0xEC4E73F3h, 0, 67);
+}
+
+Mode_Select1($param0, $param1, $param2)
+{
+	if $param2 == 0 or $param2 == 1 {
+		return 0;
+	}
+	if $param2 >= 0 {
+		yw2.seq.prog_menu_006c.Menu_MatrixBtnSelectPlaySE();
+	}
+	if $param0 == 0 {
+		set_object_2d_text(0x103A3B72h, string_get_by_texttype(0x865EB230h, 0xB2AAC9CDh));
+		return 0;
+	}
+	set_object_2d_text(0x103A3B72h, string_get_by_texttype(0x865EB230h, 0x2BA39877h));
+}
+
+SelectBattle()
+{
+	print("SelectBattle: entered");
+	if get_global_bit_flag(0x5EDE5FB0h) {
+		print("SelectBattle: entry blocked by flag");
+		$global35 = 10;
+		return 0;
+	}
+	print("SelectBattle: spawning coroutine");
+	spawn_coroutine(0x565DF70Dh);
+	print("SelectBattle: coroutine spawned");
+}
+
+ShowNetBattleEmpty()
+{
+	yw2.seq.prog_menu_006c.OpenInfoWinStrEx(0, string_get_by_texttype(0x865EB230h, 0x7162F8D9h), 0, 0, "no_jingle", 1, 1, 0);
+	set_user_input_lock_state(0);
+}
+
+SelectMedal()
+{
+	spawn_coroutine(0x8820B626h);
+}
+
+SelectMedalMenu_Intr()
+{
+	set_user_input_lock_state(1);
+	sub5323(-1, 22, 0f, 14f, 0);
+	sub5323(-1, 30, 0f, 14f, 0);
+	sub5323(-1, 41, 0f, 14f, 0);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	start_menu_event(2054, sub2212(0));
+	while (is_menu_event_not_over());
+	sub5323(-1, 30, 1f, 14f, 0);
+	sub5323(-1, 22, 1f, 14f, 0);
+	sub5323(-1, 41, 1f, 14f, 0);
+	yw2.seq.prog_menu_006c.MenuMain_TitleIn(30, "title_comm_vs");
+	while (sub5320(-1, 30));
+	set_user_input_lock_state(0);
+}
+
+SelectMode()
+{
+	if not object_2d_is_exist(0xDC109DD4h) {
+		create_object_2d("title_mode", 0, 110, 1);
+		object_2d_set_offset(0xDC109DD4h, -400, 0);
+		yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0xDC109DD4h, "MATMENU2_RES_A_ANM", 0xD3906212h, 0f, 1f);
+	}
+	if not object_2d_is_exist(0x0D0276B3h) {
+		create_object_2d("title_rule", 0, 110, 1);
+		object_2d_set_offset(0x0D0276B3h, -400, 0);
+		yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x0D0276B3h, "MATMENU2_RES_A_ANM", 0xCC29E6AFh, 0f, 1f);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x0D0276B3h, "msgtitle1", 0, 140, 1, 64, 16, 16, 0, 0, 8, string_get_by_texttype(0x865EB230h, 0xAB2AAD44h), 0, 1, 0, 1, 0);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x0D0276B3h, "msgtitle2", 0, 140, 1, 64, 16, 16, 0, -40, 38, string_get_by_texttype(0x865EB230h, 0x3223FCFEh), 0, 1, 0, 1, 0);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x0D0276B3h, "msgtitle3", 0, 140, 1, 64, 16, 16, 0, 39, 38, string_get_by_texttype(0x865EB230h, 0x4524CC68h), 0, 1, 0, 1, 0);
+	}
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnSetup(1, 3, 1, "Mode_Select2", 2);
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixBtnPushLinkOff(0, 0, "objselect1", "mm_res_banm", 140, 30, 1, "SelectBattleLocal", 2, "select", 0, 0, -128, -19, 256, 42, 1f);
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixBtnPushLinkOff(0, 1, "objselect2", "mm_res_banm", 140, 30, 1, "SelectBattleFriend", 2, "select", 0, 0, -128, -19, 256, 42, 1f);
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixBtnPushLinkOff(0, 2, "objselect3", "mm_res_banm", 140, 30, 1, "SelectBattleRandom", 2, "select", 0, 0, -128, -19, 256, 42, 1f);
+	if get_game_locale() == "ko" {
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x75472249h, "msgselect1", 1, 140, 30, 64, 16, 16, 0, 0, 1, string_get_by_texttype(0x865EB230h, 0xBB87D02Eh), 0, 1, 0, 1, 1);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0xEC4E73F3h, "msgselect2", 1, 140, 30, 64, 16, 16, 0, 0, 1, string_get_by_texttype(0x865EB230h, 0xDB4059CBh), 0, 1, 0, 1, 1);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x9B494365h, "msgselect3", 1, 140, 30, 64, 16, 16, 0, 0, 1, string_get_by_texttype(0x865EB230h, 0xAC47695Dh), 0, 1, 0, 1, 1);
+	} else {
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x75472249h, "msgselect1", 1, 140, 30, 64, 16, 16, 0, 0, 0, string_get_by_texttype(0x865EB230h, 0xBB87D02Eh), 0, 1, 0, 1, 1);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0xEC4E73F3h, "msgselect2", 1, 140, 30, 64, 16, 16, 0, 0, 0, string_get_by_texttype(0x865EB230h, 0xDB4059CBh), 0, 1, 0, 1, 1);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x9B494365h, "msgselect3", 1, 140, 30, 64, 16, 16, 0, 0, 0, string_get_by_texttype(0x865EB230h, 0xAC47695Dh), 0, 1, 0, 1, 1);
+	}
+	yw2.seq.prog_menu_006c.Menu_AnmObjChildSetup(0x75472249h, "icnselect1", 1, 140, 30, "MATMENU2_RES_B_ANM", "icon00", 0, 0f, 0f);
+	yw2.seq.prog_menu_006c.Menu_AnmObjChildSetup(0xEC4E73F3h, "icnselect2", 1, 140, 30, "MATMENU2_RES_B_ANM", "icon01", 0, 0f, 0f);
+	yw2.seq.prog_menu_006c.Menu_AnmObjChildSetup(0x9B494365h, "icnselect3", 1, 140, 30, "MATMENU2_RES_B_ANM", "icon01", 0, 0f, 0f);
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixDecideBtn("select_decide", 200, 1, "mm_res_banm", 1, "btn_a_on", "btn_a_off", "btn_a_gr_off");
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0xC5F1C9DBh, 0);
+	yw2.seq.prog_menu_006c.Menu_MatrixBtnSetFocusIndex($global43);
+	object_2d_set_offset(0xEC4E73F3h, 0, 44);
+	object_2d_set_offset(0x9B494365h, 0, 88);
+	sub5323(-1, 22, 1f, 14f, 0);
+	set_object_2d_text(0x55023ACDh, string_get_by_texttype(0x865EB230h, 0xC8799B71h));
+	FadeMenuInfo(1f, 14f);
+	sub5322(-1, 30, 0f);
+	sub5323(-1, 30, 1f, 14f, 0);
+	set_object_2d_animation_smooth(0xDC109DD4h, 0f, 0f, 14f, 2);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	set_user_input_lock_state(0);
+	$global35 = 0;
+	while ($global35 == 0);
+	set_user_input_lock_state(1);
+	sub5323(-1, 30, 0f, 14f, 0);
+	FadeMenuInfo(0f, 14f);
+	if 3 == $global35 {
+		set_object_2d_animation_smooth(0xDC109DD4h, -400, 0f, 14f, 1);
+		yw2.seq.prog_common_011d.WaitFrame(14f);
+		sub5310(-1, 30);
+		sub5310(0xDC109DD4h);
+		return 0;
+	}
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	sub5310(-1, 30);
+	return 0;
+}
+
+SelectBattleLocal()
+{
+	$global35 = 20;
+}
+
+SelectBattleFriend()
+{
+	$global35 = 21;
+}
+
+SelectBattleRandom()
+{
+	if sub15353(0) {
+		spawn_coroutine(0xC01C7028h);
+		return 0;
+	}
+	if not sub15353(2) {
+		spawn_coroutine(0xED34C3E6h);
+		return 0;
+	}
+	$global35 = 22;
+}
+
+Mode_Select2($param0, $param1, $param2)
+{
+	if $param2 == 0 or $param2 == 1 {
+		return 0;
+	}
+	if $param2 >= 0 {
+		yw2.seq.prog_menu_006c.Menu_MatrixBtnSelectPlaySE();
+	}
+	$global43 = $param0;
+	if $param0 == 0 {
+		set_object_2d_texture_animated(0xDC109DD4h, 0xD3906212h);
+		set_object_2d_text(0x103A3B72h, string_get_by_texttype(0x865EB230h, 0xA01F6623h));
+		return 0;
+	}
+	if $param0 == 1 {
+		set_object_2d_texture_animated(0xDC109DD4h, 0xDE07E7C4h);
+		set_object_2d_text(0x103A3B72h, string_get_by_texttype(0x865EB230h, 0x39163799h));
+		return 0;
+	}
+	if $param0 == 2 {
+		set_object_2d_texture_animated(0xDC109DD4h, 0xC528EC68h);
+		set_object_2d_text(0x103A3B72h, string_get_by_texttype(0x865EB230h, 0x4E11070Fh));
+		return 0;
+	}
+}
+
+SelectLocal()
+{
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnSetup(1, 2, 1, "Mode_Select3", 2);
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixBtnPushLinkOff(0, 0, "objselect1", "mm_res_banm", 140, 30, 1, "SelectHost", 2, "select", 0, 0, -128, -19, 256, 42, 1f);
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixBtnPushLinkOff(0, 1, "objselect2", "mm_res_banm", 140, 30, 1, "SelectGuest", 2, "select", 0, 0, -128, -19, 256, 42, 1f);
+	if get_game_locale() == "ko" {
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x75472249h, "msgselect1", 1, 140, 30, 64, 16, 16, 0, 0, 1, string_get_by_texttype(0x865EB230h, 0x1EB25104h), 0, 1, 0, 1, 1);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0xEC4E73F3h, "msgselect2", 1, 140, 30, 64, 16, 16, 0, 0, 1, string_get_by_texttype(0x865EB230h, 0x69B56192h), 0, 1, 0, 1, 1);
+	} else {
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x75472249h, "msgselect1", 1, 140, 30, 64, 16, 16, 0, 0, 0, string_get_by_texttype(0x865EB230h, 0x1EB25104h), 0, 1, 0, 1, 1);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0xEC4E73F3h, "msgselect2", 1, 140, 30, 64, 16, 16, 0, 0, 0, string_get_by_texttype(0x865EB230h, 0x69B56192h), 0, 1, 0, 1, 1);
+	}
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixDecideBtn("select_decide", 200, 1, "mm_res_banm", 1, "btn_a_on", "btn_a_off", "btn_a_gr_off");
+	yw2.seq.prog_menu_006c.Menu_MatrixBtnSetFocusIndex(0);
+	object_2d_set_offset(0x75472249h, 0, 23);
+	object_2d_set_offset(0xEC4E73F3h, 0, 67);
+	set_object_2d_text(0x55023ACDh, string_get_by_texttype(0x865EB230h, 0x70C5FC14h));
+	sub5322(-1, 30, 0f);
+	sub5323(-1, 30, 1f, 14f, 0);
+	FadeMenuInfo(1f, 14f);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	set_user_input_lock_state(0);
+	$global35 = 0;
+	while ($global35 == 0);
+	set_user_input_lock_state(1);
+	sub5323(-1, 30, 0f, 14f, 0);
+	FadeMenuInfo(0f, 14f);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	sub5310(-1, 30);
+}
+
+SelectHost()
+{
+	$global35 = 1;
+}
+
+SelectGuest()
+{
+	$global35 = 2;
+}
+
+Mode_Select3($param0, $param1, $param2)
+{
+	if $param2 == 0 or $param2 == 1 {
+		return 0;
+	}
+	if $param2 >= 0 {
+		yw2.seq.prog_menu_006c.Menu_MatrixBtnSelectPlaySE();
+	}
+	if $param0 == 0 {
+		set_object_2d_text(0x103A3B72h, string_get_by_texttype(0x865EB230h, 0x18A30146h));
+		return 0;
+	}
+	set_object_2d_text(0x103A3B72h, string_get_by_texttype(0x865EB230h, 0x81AA50FCh));
+}
+
+SlideInVS()
+{
+	if $global45 {
+		return 0;
+	}
+	$global45 = 1;
+	set_object_2d_animation_smooth(0xE880E0B8h, 0, 10, 20, 1);
+	while (object_2d_move_animation_is_not_over(0xE880E0B8h));
+	set_object_2d_animation_smooth(0xE880E0B8h, 0, 0, 15, 2);
+}
+
+HostMain()
+{
+	print("HostMain: entered");
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0xDDB91B09h, 1);
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0xC5F1C9DBh, 1);
+	yw2.seq.prog_menu_006c.OpenInfoWinStrEx(14, string_get_by_texttype(0x865EB230h, 0xC536AC93h), 0, 0, "no_jingle", 1, 1, 0);
+	object_2d_set_visibility(0xC5F1C9DBh, 0);
+	yw2.seq.prog_menu_006c.CreateMenuBtnEx2("vs_back", 200, 1, "mm_res_banm", "btn_b_on", "btn_b_off", "cancel", 1, 3, 7, 0, 0, 0, 76, 32, "btn_b_gr_off");
+	sub5323(-1, 22, 0f, 14f, 0);
+	SetState(10);
+	set_object_2d_animation_smooth(0xDC109DD4h, -400, 0f, 14f, 1);
+	set_object_2d_animation_smooth(0x0D0276B3h, -400, 0f, 14f, 1);
+	PlayStrmSE();
+	set_object_2d_animation_smooth(0x19F7397Eh, 0, 0, 20, 1);
+	set_object_2d_animation_smooth(0x42BD6ECAh, 0, 0, 20, 1);
+	yw2.seq.prog_common_011d.WaitFrame(20);
+	print("HostMain: running cmd 2001");
+	run_engine_command(2001);
+	print("HostMain: cmd 2001 returned");
+	if 9310 == $ctx0 {
+		SetGuestInfo(get_player_name(), 0, sub15250(0));
+		set_object_2d_animation_smooth(0xE3F8041Dh, 0, 0, 20, 1);
+		SlideInVS();
+		set_user_input_lock_state(0);
+		while (not sub1000());
+		SelectMember();
+		sub5323(0, 30, 1f, 14f, 0);
+		yw2.seq.prog_common_011d.WaitFrame(14);
+		BattleStart();
+	}
+"#WaitJoin":
+	$local0 = 0;
+	print("HostMain: entering WaitJoin");
+	WaitJoin();
+	print("HostMain: WaitJoin returned");
+	print("HostMain: entering WaitStart");
+	$local0 = WaitStart();
+	print("HostMain: WaitStart returned");
+	if $global34 == 1 {
+		print("Host: cancelled; calling WaitClose");
+		WaitClose();
+		print("HostMain: WaitClose returned");
+		return 0;
+	}
+	if $global34 == 2 {
+		return 0;
+	}
+	if not $local0 {
+		run_engine_command(2102, 1);
+		while (run_engine_command(2004));
+		set_object_2d_animation_smooth(0xE3F8041Dh, 216, 0, 20, 1);
+		SetState(10);
+		goto "#WaitJoin"h;
+	}
+}
+
+WaitJoin()
+{
+	print("WaitJoin: entered");
+	SetStateInfoWin(string_get_by_texttype(0x865EB230h, 0xC25B688Ah), 1);
+	set_user_input_lock_state(0);
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0x69AB0331h, 0);
+	while ($global34 == 10) {
+		$local0 = run_engine_command(2004);
+		if $local0 {
+			log("join session", $local0);
+			SetState(11);
+			break;
+		}
+		if $global34 != 10 {
+			break;
+		}
+		yield;
+	}
+	print("WaitJoin: loop ended");
+	EndStateInfoWin();
+	print("WaitJoin: finished");
+}
+
+CheckCnnect()
+{
+	if run_engine_command(2004) {
+		return 0;
+	}
+	return 1;
+}
+
+WaitStart()
+{
+	print("WaitStart: entered");
+	$local0 = 0;
+	if $global34 == 11 {
+		ViewJoinInfo();
+		$local1 = string_get_by_texttype(0x865EB230h, 0x5B523930h);
+		$local1 = set_keyword($local1, 2, "NAME", $global37);
+		yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0x69AB0331h, 1);
+		print("WaitStart: opening confirmation");
+		$local0 = Matting_SelectYN_Ex($local1, 1, 0, 0, "win_yn3_bg", 1, 2, 0, "CheckCnnect"h);
+		print("WaitStart: confirmation returned");
+		if $local0 == 1 {
+			if not sub11120() {
+				if $global42 != 3 {
+					$local3 = sub13685(2, $local2);
+				} else {
+					$local3 = sub13685(3, $local2);
+				}
+				if $local3 {
+					yw2.seq.prog_menu_006c.ShinCharaErrorWin_Create($local2, get_system_text(0x6C641A8Eh));
+					yw2.seq.prog_menu_006c.OpenInfoWinStrEx(0, get_system_text(0x1B632A18h), 0, 0, "no_jingle", 1, 1, 0);
+					yw2.seq.prog_menu_006c.OpenInfoWinStrEx(0, string_get_by_texttype(0x865EB230h, 0xF1709822h), 0, 0, "no_jingle", 1, 1, 0);
+					yw2.seq.prog_menu_006c.ShinCharaErrorWin_Delete();
+					return 0;
+				}
+			}
+			print("WaitStart: running cmd 2006");
+			$local2 = run_engine_command(2006);
+			print("WaitStart: cmd 2006 returned");
+			if not $local2 {
+				SetErr();
+			}
+			if $local2 {
+				StartBattleSession();
+			}
+		}
+	}
+	if $local0 < 0 {
+		return 0;
+	}
+	return $local0;
+}
+
+ViewJoinInfo()
+{
+	if run_engine_command(2020, -1, $local0, $local2, $local1, 1, $local3, $local4) {
+		PlayStrmSE();
+		SetGuestInfo($local0, $local2, $local1);
+		set_object_2d_animation_smooth(0xE3F8041Dh, 0, 0, 20, 1);
+		SlideInVS();
+	}
+}
+
+GuestMain()
+{
+	print("GuestMain: entered");
+	yw2.seq.prog_menu_006c.OpenInfoWinStrEx(14, string_get_by_texttype(0x865EB230h, 0xC536AC93h), 0, 0, "no_jingle", 1, 1, 0);
+	set_user_input_lock_state(1);
+	object_2d_set_visibility(0xDDB91B09h, 0);
+	object_2d_set_visibility(0xC5F1C9DBh, 0);
+	sub5323(-1, 22, 0f, 14f, 0);
+	set_object_2d_animation_smooth(0xDC109DD4h, -400, 0f, 14f, 1);
+	set_object_2d_animation_smooth(0x0D0276B3h, -400, 0f, 14f, 1);
+	PlayStrmSE();
+	set_object_2d_animation_smooth(0xE3F8041Dh, 0, 0, 20, 1);
+	print("GuestMain: running cmd 2002");
+	run_engine_command(2002);
+	print("GuestMain: cmd 2002 returned");
+	SetState(20);
+	create_object_2d("f_list", 1, 140, 30);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0xB0A032FAh, "MATMENU2_RES_B_ANM", 0xB0A032FAh, 0f, 1f);
+	MenuList_CategorySetup(1, 0, 0, 0, 0, 0, 0);
+	$global17 = 10;
+	MenuList_BtnSetupOriginEx("host_list", 5, "MATMENU2_RES_B_ANM", 200, 30, "RoomDecide"h, 2, "sel_blank", -32, 0, 272, 26, 30, "Menu_CreateMatrixBtnPushLinkOff", 1, 0, 5);
+	$local0 = format("comm_vs_d00_%s", get_game_locale());
+	MenuList_CreateScrollBar("scroll_bg", "MATMENU2_RES_B_ANM", "scroll_bg", $local0, 30, 0, 8, 4f, 8f, 145, 0x3DD976CFh, 0, 0);
+	MenuList_CreateScrollCollision("SCROLL_COL");
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixDecideBtn("vs_decide", 200, 1, "mm_res_banm", 0, "btn_a_on", "btn_a_off", "btn_a_gr_off");
+	yw2.seq.prog_menu_006c.CreateMenuBtnEx2("vs_back", 200, 1, "mm_res_banm", "btn_b_on", "btn_b_off", "cancel", 1, 3, 7, 0, 0, 0, 76, 32, "btn_b_gr_off");
+	yw2.seq.prog_menu_006c.Menu_MatrixBtnSetFocusIndex(0);
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStateCtrl(1);
+	yield;
+	sub5322(1, 30, 0f);
+	sub5323(1, 30, 1f, 14f, 0);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStateCtrl(1);
+	print("GuestMain: entering SearchSession");
+	SearchSession();
+	print("GuestMain: SearchSession returned");
+	print("GuestMain: entering JoinSession");
+	JoinSession();
+	print("GuestMain: JoinSession returned");
+	sub5323(1, 30, 0f, 14f, 0);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	print("GuestMain: finished");
+}
+
+SearchSession()
+{
+	print("SearchSession: entered");
+	$global48 = 0;
+	SetStateInfoWin(string_get_by_texttype(0x865EB230h, 0xB55C581Ch), 1);
+	set_user_input_lock_state(0);
+	$global44 = -1;
+	$global49 = 0;
+	print("SearchSession: polling for rooms");
+	while ($global34 == 20) {
+		$local0 = 0;
+		if $global49 == 0 {
+			run_engine_command(2005, $local0);
+		}
+		if $local0 == 1 {
+			ViewFindPlayer();
+			yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStateCtrl(0);
+			set_user_input_lock_state(0);
+		}
+		yield;
+		$global49++;
+		$global49 %= 90;
+	}
+	print("SearchSession: loop ended");
+	set_user_input_lock_state(1);
+	EndStateInfoWin();
+	print("SearchSession: finished");
+}
+
+CheckCnnectHost()
+{
+	$local0 = 0;
+	if $global49 == 0 {
+		run_engine_command(2005, $local0);
+	}
+	$global49++;
+	$global49 %= 90;
+	if run_engine_command(2020, $global44, $local1) {
+		if $local0 == 1 {
+			ViewFindPlayer();
+		}
+		return 0;
+	}
+	return 1;
+}
+
+_RoomDecide()
+{
+	$local1 = string_get_by_texttype(0x865EB230h, 0xB2319C05h);
+	$local1 = set_keyword($local1, 2, "NAME", $global36);
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0x69AB0331h, 1);
+	$local0 = Matting_SelectYN_Ex($local1, 1, 0, 0, "win_yn3_bg", 1, 2, 0, "CheckCnnectHost"h);
+	set_user_input_lock_state(0);
+	if $local0 == 1 {
+		if run_engine_command(2020, $global44, $local2, $local4, $local3, 0, $local5, $local6) {
+			if $local5 == 3 {
+				if sub15353(0) {
+					ShowErrorOfficialParty();
+					$local0 = 0;
+				}
+				if not sub15353(2) {
+					ShowErrorOfficialParty_IsNotClearRule();
+					$local0 = 0;
+				}
+			}
+		}
+		if $local0 {
+			log("CMND_LOOP_COMMAND(CMND_GET_HOSTVERSION)", run_engine_command(2026, $global44), $global44);
+			if run_engine_command(2026, $global44) < 2 {
+				if $local5 != 3 {
+					$local8 = sub13685(2, $local7);
+				} else {
+					$local8 = sub13685(3, $local7);
+				}
+				if $local8 {
+					yw2.seq.prog_menu_006c.ShinCharaErrorWin_Create($local7, get_system_text(0x6C641A8Eh));
+					yw2.seq.prog_menu_006c.OpenInfoWinStrEx(0, get_system_text(0x1B632A18h), 0, 0, "no_jingle", 1, 1, 0);
+					yw2.seq.prog_menu_006c.OpenInfoWinStrEx(0, string_get_by_texttype(0x865EB230h, 0xF1709822h), 0, 0, "no_jingle", 1, 1, 0);
+					yw2.seq.prog_menu_006c.ShinCharaErrorWin_Delete();
+					$local0 = 0;
+				}
+			}
+		}
+	}
+	if $local0 == 1 {
+		SetState(21);
+		return 0;
+	} else {
+		sub5006("SCROLL_COL", 1);
+		yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStateCtrl(0);
+		yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0x69AB0331h, 0);
+		yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0x0299879Bh, 0);
+	}
+	ViewFindPlayer();
+}
+
+RoomDecide()
+{
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0x0299879Bh, 1);
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStateCtrl(1);
+	sub5006("SCROLL_COL", 0);
+	set_user_input_lock_state(1);
+	spawn_coroutine(0xCA973C4Dh);
+}
+
+ViewFindPlayer()
+{
+	EndStateInfoWin();
+	ListMenu_ListUpdate(0, 0);
+	yw2.seq.prog_menu_006c.Menu_MatrixBtnSetFocus(0, yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnGetFocusIndex());
+	MenuList_HostListUpdate(0, $global13[$global11]);
+}
+
+JoinSession()
+{
+	print("JoinSession: entered");
+	log("JoinSession", $global44, yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnGetFocusIndex() + $global13[$global11]);
+	if $global34 != 21 {
+		print("JoinSession: skipped (state != 21)");
+		return 0;
+	}
+	print("JoinSession: joining selected room");
+	SetStateInfoWin(string_get_by_texttype(0x865EB230h, 0x067B4062h), 0);
+	print("JoinSession: running cmd 2003");
+	run_engine_command(2003, $global44);
+	print("JoinSession: cmd 2003 returned");
+	yield;
+	$local0 = 0;
+	print("JoinSession: waiting for cmd 2007");
+	while ($global34 == 21) {
+		if run_engine_command(2007) {
+			$local0 = 1;
+			break;
+		}
+		yield;
+	}
+	print("JoinSession: wait loop ended");
+	EndStateInfoWin();
+	if $local0 {
+		print("JoinSession: starting battle session");
+		StartBattleSession();
+	}
+	print("JoinSession: finished");
+}
+
+StartBattleSession()
+{
+	object_2d_set_visibility("vs_decide", 0);
+	object_2d_set_visibility("vs_back", 0);
+	SelectMember();
+	if $global34 == 2 {
+		return 0;
+	}
+	if sub13021() {
+		SetErr();
+		return 0;
+	}
+	run_engine_command(2100);
+	sub5323(0, 30, 1f, 14f, 0);
+	SetStateInfoWin(string_get_by_texttype(0x865EB230h, 0xA29CE16Fh), 0);
+	while (not run_engine_command(2101) and $global34 != 2);
+	if $global34 == 2 {
+		return 0;
+	}
+	yw2.seq.prog_common_011d.WaitFrame(120);
+	EndStateInfoWin();
+	set_temp_bit_flag(0x8324D669h, 1);
+	if BattleStart() {
+		sub2102();
+		sub2102();
+		while (1);
+	}
+	set_temp_bit_flag(0x8324D669h, 0);
+}
+
+HostList_DrawInit()
+{
+	for ($local0 = 0; $local0 < $global22; $local0++) {
+		object_2d_move($global5[$local0], -28f, 2f);
+		object_2d_set_scale($global5[$local0], 0.54545456f, 0.54545456f);
+		object_2d_move($global6[$local0], -56f, 4f);
+		object_2d_set_texture($global6[$local0], "MATMENU2_RES_B_ANM");
+	}
+}
+
+MenuList_HostListUpdate($param0, $param1)
+{
+	for ($local5 = 0; $local5 < $global22; $local5++) {
+		$local6 = $local5 + $param1;
+		if $local5 >= $global22 - 1 {
+			$local6 = $local5 - $global22 + $param1;
+		}
+		if $local6 < 0 {
+			break;
+		}
+		if run_engine_command(2020, $local6, $local0, $local2, $local1, 0, $local4) {
+			object_2d_set_visibility($global5[$local5], 1);
+			yw2.seq.prog_menu_006c.Menu_MedalIconImgSetupByCRC($global5[$local5], $local2);
+			sub5439($global5[$local5], 0x42FD8AC4h);
+			set_object_2d_text($global3[$local5], $local0);
+			object_2d_set_visibility($global6[$local5], 1);
+			init_img_container($global6[$local5], 2);
+			log($local0, $local4);
+			if $local4 == 1 {
+				attach_sprite_img($global6[$local5], 0x22EA5833h, 200, 0, 0);
+				attach_sprite_img($global6[$local5], 0x30DFAAFBh, 245, 0, 1);
+			}
+			if $local4 == 2 {
+				attach_sprite_img($global6[$local5], 0x22EA5833h, 200, 0, 0);
+				attach_sprite_img($global6[$local5], 0x47D89A6Dh, 245, 0, 1);
+			}
+			if $local4 == 3 {
+				attach_sprite_img($global6[$local5], 0x55ED68A5h, 200, 0, 0);
+				attach_sprite_img($global6[$local5], 0x47D89A6Dh, 245, 0, 1);
+			}
+			finalize_sprite_container($global6[$local5]);
+		} else {
+			object_2d_set_visibility($global5[$local5], 0);
+			delete_object_2d_text($global3[$local5]);
+			object_2d_set_visibility($global6[$local5], 0);
+		}
+	}
+}
+
+MenuList_DrawInit()
+{
+	if $global35 == 21 {
+		FriendList_DrawInit();
+		return 0;
+	}
+	if $global35 == 30 {
+		RankingList_DrawInit();
+		return 0;
+	}
+	HostList_DrawInit();
+}
+
+MenuList_DrawUpdate($param0, $param1)
+{
+	if $global35 == 21 {
+		MenuList_FriendListUpdate($param0, $param1);
+		return 0;
+	}
+	if $global35 == 30 {
+		RankingList_DrawUpdate($param0, $param1);
+		return 0;
+	}
+	MenuList_HostListUpdate($param0, $param1);
+}
+
+MenuList_InfoUpdate($param0)
+{
+	if $global35 == 21 {
+		MenuList_FriendUpdate($param0);
+		return 0;
+	}
+	if $global35 == 30 {
+		RankingList_InfoUpdate($param0);
+		return 0;
+	}
+	MenuList_HostUpdate($param0);
+}
+
+MenuList_HostUpdate($param0)
+{
+	$local0 = $global44;
+	$global44 = $param0;
+	if run_engine_command(2020, $global44, $local1) {
+		$global36 = $local1;
+		yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0x0299879Bh, 0);
+		if $global44 != $local0 {
+			if $global48 == 0 {
+				set_object_2d_animation_smooth(0x19F7397Eh, -216, 0, 20, 1);
+				$global48 = 1;
+			}
+		}
+		set_coroutine(0xD722C274h);
+	} else {
+		if $global48 == 0 {
+			set_object_2d_animation_smooth(0x19F7397Eh, -216, 0, 20, 1);
+			object_2d_set_offset(0x42BD6ECAh, 0f, 120);
+			$global48 = 1;
+		}
+		yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0x0299879Bh, 1);
+	}
+}
+
+UpdateHostInfo()
+{
+	while (object_2d_move_animation_is_not_over(0x19F7397Eh));
+	$global48 = 0;
+	if run_engine_command(2020, $global44, $local0, $local2, $local1, 0, $local3, $local4) {
+		object_2d_get_offset(0x19F7397Eh, $local5, $local6);
+		if $local5 < 0f {
+			PlayStrmSE();
+		}
+		SetHostInfo($local0, $local2, $local1);
+		set_object_2d_animation_smooth(0x19F7397Eh, 0, 0, 20, 1);
+		set_object_2d_animation_smooth(0x42BD6ECAh, 0, 0, 20, 2);
+		if $local3 == 1 {
+			set_object_2d_texture_animated(0x42BD6ECAh, 0x006925F9h);
+		}
+		if $local3 == 2 {
+			set_object_2d_texture_animated(0x42BD6ECAh, 0x776E156Fh);
+		}
+		if $local3 == 3 {
+			set_object_2d_texture_animated(0x42BD6ECAh, 0xEE6744D5h);
+		}
+		SlideInVS();
+	}
+}
+
+MenuList_FriendUpdate($param0)
+{
+	log("MenuList_FriendUpdate", $param0);
+	$global44 = $param0;
+	$local0 = "";
+	$local2 = 0;
+	if run_engine_command(2012, $param0, $local0, $local1) {
+		yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0x0299879Bh, 0);
+	} else {
+		yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0x0299879Bh, 1);
+	}
+	$global36 = $local0;
+	set_object_2d_text(0xC3C79B87h, $global36);
+}
+
+FriendMain()
+{
+	print("FriendMain: entered");
+	if not sub11101() {
+		$local0 = yw2.seq.prog_menu_006c.Common_SelectYN(string_get_by_texttype(0x865EB230h, 0x9F7211D8h), 1);
+		if $local0 == 0 {
+			return 0;
+		}
+		print("FriendMain: checking internet");
+		if not CheckInet() {
+			print("Friend: internet check failed");
+			return 0;
+		}
+		print("FriendMain: running cmd 2019");
+		run_engine_command(2019, 1);
+		print("FriendMain: cmd 2019 returned");
+		yield;
+		if $global34 {
+			return 0;
+		}
+		print("FriendMain: running sub11100");
+		sub11100();
+		print("FriendMain: sub11100 returned");
+		print("FriendMain: before post-sub11100 yield");
+		yield;
+		print("FriendMain: after post-sub11100 yield");
+		print("FriendMain: before state-message lookup");
+		$local9 = string_get_by_texttype(0x865EB230h, 0x717C70F4h);
+		print("FriendMain: state-message lookup returned");
+		print("FriendMain: before SetStateInfoWin");
+		SetStateInfoWin($local9, 0);
+		print("FriendMain: SetStateInfoWin returned");
+		print("Friend: waiting for network state");
+		while (not (sub11101() or sub11103()));
+		print("FriendMain: network wait finished");
+		EndStateInfoWin();
+		if $global34 {
+			return 0;
+		}
+	}
+	print("Friend: starting friend list");
+	run_engine_command(2019, 1);
+	print("FriendMain: entering friend list");
+"#FriendTop":
+	print("FriendMain: running cmd 2013");
+	run_engine_command(2013);
+	print("FriendMain: cmd 2013 returned");
+	SetState(20);
+	sub2190();
+	object_2d_set_visibility(0xDDB91B09h, 0);
+	object_2d_set_visibility(0xC5F1C9DBh, 0);
+	create_object_2d("f_list", 1, 140, 31);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0xB0A032FAh, "MATMENU2_RES_B_ANM", 0x4217E2C9h, 0f, 1f);
+	MenuList_CategorySetup(1, 0, 0, 0, 0, 0, 0);
+	$global17 = 100;
+	MenuList_BtnSetupOriginEx("host_list", 5, "MATMENU2_RES_B_ANM", 200, 31, "FriendDecide"h, 2, "sel_blank", -32, 0, 272, 26, 30, "Menu_CreateMatrixBtnPushLinkOff", 1, 0, 5);
+	$local0 = format("comm_vs_d00_%s", get_game_locale());
+	MenuList_CreateScrollBar("scroll_bg", "MATMENU2_RES_B_ANM", "scroll_bg", $local0, 31, 0, 8, 4f, 8f, 145, 0x3DD976CFh, 0, 0);
+	MenuList_CreateScrollCollision("SCROLL_COL");
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixDecideBtn("vs_decide", 200, 1, "mm_res_banm", 0, "btn_a_on", "btn_a_off", "btn_a_gr_off");
+	yw2.seq.prog_menu_006c.CreateMenuBtnEx2("vs_back", 200, 1, "mm_res_banm", "btn_b_on", "btn_b_off", "cancel", 1, 3, 7, 0, 0, 0, 76, 32, "btn_b_gr_off");
+	yw2.seq.prog_menu_006c.Menu_MatrixBtnSetFocusIndex(0);
+	yield;
+	ListMenu_ListUpdate(0, 0);
+	set_user_input_lock_state(1);
+	set_object_2d_text(0x103A3B72h, string_get_by_texttype(0x865EB230h, 0xF3DD7E40h));
+	set_object_2d_animation_smooth(0x9B4FB948h, 0f, 0f, 14f, 2);
+	sub5323(-1, 31, 1f, 14f, 0);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	set_user_input_lock_state(0);
+	$global44 = 0;
+	print("Friend: waiting for list action");
+	while ($global34 == 20) {
+		yield;
+	}
+	print("FriendMain: friend-list wait ended");
+	set_user_input_lock_state(1);
+	if $global34 != 10 {
+		set_object_2d_animation_smooth(0x9B4FB948h, -400, 0, 14f, 1);
+		while (sub5040(0xFF569697h));
+		set_user_input_lock_state(1);
+	}
+	sub5323(-1, 31, 0f, 14f);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	sub2191();
+	if $global34 != 10 {
+		return 0;
+	}
+"#FriendSelectRule":
+	sub2190();
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStatePush();
+	SelectRule();
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStatePop();
+	sub2191();
+	if $global35 == 3 {
+		$global35 = 21;
+		goto "#FriendTop"h;
+	}
+	if $global34 == 2 {
+		return 0;
+	}
+	sub2190();
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStatePush();
+	object_2d_set_visibility(0xDDB91B09h, 0);
+	object_2d_set_visibility(0xC5F1C9DBh, 0);
+	SelectMapList();
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStatePop();
+	sub2191();
+	if $global34 == 1 {
+		$global34 = 10;
+		goto "#FriendSelectRule"h;
+	}
+	log("WaitJoinFriend");
+	if $global34 == 10 {
+		object_2d_set_visibility(0xC5F1C9DBh, 0);
+		yw2.seq.prog_menu_006c.CreateMenuBtnEx2("vs_back", 200, 1, "mm_res_banm", "btn_b_on", "btn_b_off", "cancel", 1, 3, 7, 0, 0, 0, 76, 32, "btn_b_gr_off");
+		WaitJoinFriend();
+	}
+	set_object_2d_animation_smooth(0x0D0276B3h, -400, 0f, 14f, 1);
+	while (object_2d_move_animation_is_not_over(0x0D0276B3h));
+	set_object_2d_animation_smooth(0x9B4FB948h, -400, 0, 14f, 1);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+}
+
+_FriendDecide()
+{
+	$local1 = string_get_by_texttype(0x865EB230h, 0xB2319C05h);
+	$local1 = set_keyword($local1, 2, "NAME", $global36);
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0x69AB0331h, 1);
+	$local0 = Matting_SelectYN_Ex($local1, 1, 0, 0, "win_yn3_bg", 1, 2, 0, 0);
+	yield;
+	set_user_input_lock_state(0);
+	if $local0 == 1 {
+		SetState(10);
+		return 0;
+	} else {
+		sub5006("SCROLL_COL", 1);
+		yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStateCtrl(0);
+		yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0x69AB0331h, 0);
+		yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0x0299879Bh, 0);
+	}
+}
+
+FriendDecide()
+{
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0x0299879Bh, 1);
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStateCtrl(1);
+	sub5006("SCROLL_COL", 0);
+	set_user_input_lock_state(1);
+	spawn_coroutine(0x4EC74FBBh);
+}
+
+WaitJoinFriend()
+{
+	yw2.seq.prog_menu_006c.OpenInfoWinStrEx(14, string_get_by_texttype(0x865EB230h, 0xC536AC93h), 0, 0, "no_jingle", 1, 1, 0);
+	$local0 = string_get_by_texttype(0x865EB230h, 0x2C5509A6h);
+	$local0 = set_keyword($local0, 2, "NAME", $global36);
+	SetStateInfoWin($local0, 1);
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0x69AB0331h, 0);
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0xDDB91B09h, 1);
+	run_engine_command(2000, 0x00000002h, 1);
+	run_engine_command(2001, $global44);
+	set_user_input_lock_state(0);
+	while ($global34 == 10) {
+		$local1 = run_engine_command(2004);
+		if $local1 >= 1 {
+			break;
+		}
+		yield;
+	}
+	set_user_input_lock_state(1);
+	EndStateInfoWin();
+	if $global34 != 10 {
+		return 0;
+	}
+	if not run_engine_command(2006) {
+		SetErr();
+		WaitClose();
+	} else {
+		sub5323(-1, 31, 0f, 14f);
+		sub5323(-1, 22, 0f, 14f);
+		set_object_2d_animation_smooth(0xDC109DD4h, -400, 0f, 14f, 1);
+		set_object_2d_animation_smooth(0x0D0276B3h, -400, 0f, 14f, 1);
+		set_object_2d_animation_smooth(0x9B4FB948h, -400, 0f, 14f, 1);
+		object_2d_set_visibility("vs_decide", 0);
+		object_2d_set_visibility("vs_back", 0);
+		SelectMember();
+		if $global34 == 2 {
+			return 0;
+		}
+		run_engine_command(2100);
+		object_2d_set_offset(0x19F7397Eh, 0, 0);
+		if run_engine_command(2020, -1, $local2, $local4, $local3, 1, $local5, $local6) {
+			SetGuestInfo($local2, $local4, $local3);
+			object_2d_set_offset(0xE3F8041Dh, 0, 0);
+			object_2d_set_offset(0xE880E0B8h, 0, 0);
+		}
+		yw2.seq.prog_common_011d.WaitFrame(20);
+		sub5323(0, 30, 1f, 14f, 0);
+		SetStateInfoWin(string_get_by_texttype(0x865EB230h, 0xA29CE16Fh), 0);
+		while (not run_engine_command(2101) and $global34 != 2);
+		yw2.seq.prog_common_011d.WaitFrame(120);
+		EndStateInfoWin();
+		set_temp_bit_flag(0x8324D669h, 1);
+		if BattleStart() {
+			sub2102();
+			sub2102();
+			while (1);
+		}
+		set_temp_bit_flag(0x8324D669h, 0);
+	}
+}
+
+RandomMain()
+{
+	print("RandomMain: entered");
+	$global50 = 0;
+	$global51 = 0;
+	load_anm_by_filepath("RANKMENU_RES_A_ANM", "data/menu/comm_vs_war_u00_<LG>");
+	$global38 = BuildTitleRankImage(sub15250(1));
+	if not sub11101() {
+		$local0 = yw2.seq.prog_menu_006c.Common_SelectYN(string_get_by_texttype(0x865EB230h, 0x9F7211D8h), 1);
+		if $local0 == 0 {
+			return 0;
+		}
+		print("RandomMain: checking internet");
+		if not CheckInet() {
+			print("Random: internet check failed");
+			return 0;
+		}
+		print("RandomMain: running cmd 2019");
+		run_engine_command(2019, 1);
+		print("RandomMain: cmd 2019 returned");
+		yield;
+		if $global34 {
+			return 0;
+		}
+		print("RandomMain: running sub11100");
+		sub11100();
+		print("RandomMain: sub11100 returned");
+		print("RandomMain: before post-sub11100 yield");
+		yield;
+		print("RandomMain: after post-sub11100 yield");
+		print("RandomMain: before state-message lookup");
+		$local9 = string_get_by_texttype(0x865EB230h, 0x717C70F4h);
+		print("RandomMain: state-message lookup returned");
+		print("RandomMain: before SetStateInfoWin");
+		SetStateInfoWin($local9, 0);
+		print("RandomMain: SetStateInfoWin returned");
+		print("Random: waiting for network state");
+		while (not (sub11101() or sub11103()));
+		print("RandomMain: network wait finished");
+		EndStateInfoWin();
+		if $global34 {
+			return 0;
+		}
+	}
+	$local0 = yw2.seq.prog_menu_006c.Menu_SelectYN(string_get_by_texttype(0x865EB230h, 0xC5D8F2B9h), 0);
+	if $local0 == 0 {
+		return 0;
+	}
+	yw2.seq.prog_menu_006c.SaveWindowOnly();
+	run_engine_command(2019, 1);
+	$local1 = 0;
+	$local2 = 0;
+	$local3 = 1;
+	if run_engine_command(2043, $local1, $local2, $local3) {
+		RankingResult($local1, $local3);
+		bright_fade(0, 0f, 14f);
+	}
+	if $global34 {
+		return 0;
+	}
+	$local4 = run_engine_command(2044);
+	$local5 = 0.5f;
+	$local6 = sub15250(6);
+	$global50 = 0;
+	$global51 = 0;
+	if $local4 == 0 {
+		SetStateInfoWin(string_get_by_texttype(0x865EB230h, 0xCC6EBE92h), 0);
+		log("CMND_NETWORK_REQUEST_RANKING");
+		run_engine_command(2030, $local2);
+		while ($global34 != 2 and run_engine_command(2031));
+		if $global34 {
+			return 0;
+		}
+		run_engine_command(2046);
+		$local5 = run_engine_command(2040);
+		run_engine_command(2042, $global50, $local7, $local8, $global51, $local9, $local10, $local11, $local12, $local13, $local14);
+		sub15250(7, GetTitleID($global50, $local6));
+		EndStateInfoWin();
+	}
+	log("rate", $local5);
+	if not object_2d_is_exist(0xC2C400A9h) {
+		create_object_2d("title_ranking", 0, 110, 1);
+		object_2d_set_offset(0xC2C400A9h, -400, 0);
+		yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0xC2C400A9h, "MATMENU2_RES_A_ANM", 0xB22FDCFEh, 0f, 1f);
+		sub3544("MATMENU2_RES_A_ANM", 0xB22FDCFEh, $local7, $local8);
+		yw2.seq.prog_menu_006c.Menu_AnmObjChildSetup(0xC2C400A9h, "vs_state", 0, 110, 1, "MATMENU2_RES_A_ANM", 0x5BA396B4h, 0, -$local7, -$local8);
+		if $local5 > 0.53f {
+			if $local6 == 0 {
+				set_object_2d_texture_animated(0x4AF4120Ch, 0xCCF44061h);
+			}
+			if $local6 == 1 {
+				set_object_2d_texture_animated(0x4AF4120Ch, 0xB0AF37CAh);
+			}
+		}
+		if $local5 < 0.47f {
+			if $local6 == 0 {
+				set_object_2d_texture_animated(0x4AF4120Ch, 0xBBF370F7h);
+			}
+			if $local6 == 1 {
+				set_object_2d_texture_animated(0x4AF4120Ch, 0xC7A8075Ch);
+			}
+		}
+		create_object_2d("title_vs_title", 0, 110, 1);
+		sub5006(0xEBCA0D3Dh, 0);
+		object_2d_set_parent(0xEBCA0D3Dh, 0xC2C400A9h);
+		$local9 = get_img_width($global38);
+		$local10 = get_img_height($global38);
+		object_2d_set_img(0xEBCA0D3Dh, $global38, $local9 / 2, $local10 / 2);
+		create_object_2d("title_point", 0, 110, 1);
+		object_2d_set_texture(0x77544553h, "MATMENU2_RES_A_ANM");
+		sub5006(0x77544553h, 0);
+		object_2d_set_parent(0x77544553h, 0xC2C400A9h);
+		object_2d_move(0x77544553h, -$local7 + 103, -$local8 + 130);
+		$local11 = get_game_locale(1);
+		if $local11 == "en" or $local11 == "ko" or $local11 == "engb" {
+			sub5640(0x77544553h, "win_p", 0, 0);
+		} else {
+			sub5640(0x77544553h, "win_r", 0, 0);
+		}
+		yw2.seq.prog_common_011d.Common_AnmMergeAddNumber2D(0x77544553h, "win_p", sub15250(4), 127, 0, 18, 0);
+		sub5641(0x77544553h);
+	}
+"#SelectRankingMenu":
+	SelectRankingMenu();
+	if 3 == $global35 {
+		return 0;
+	}
+	if $global34 == 2 {
+		return 0;
+	}
+	if $global35 == 30 {
+		RankingMain($local5);
+	}
+	if $global35 == 22 {
+		log("RankingBattleMain");
+		RankingBattleMain();
+		yw2.seq.prog_menu_006c.MenuBtn_MoveIn("select_decide");
+	}
+	if $global35 == 40 {
+		KpShop();
+	}
+	if $global35 == 31 {
+		call(0xBCA008D6h);
+	}
+	if $global34 == 2 {
+		return 0;
+	}
+	goto "#SelectRankingMenu"h;
+}
+
+SelectRankingMenu()
+{
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnSetup(1, 3, 1, "Mode_SelectRanking", 2);
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixBtnPushLinkOff(0, 0, "objselect1", "mm_res_banm", 140, 30, 1, "SelectRandomPlay", 2, "select", 0, 0, -128, -19, 256, 42, 1f);
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixBtnPushLinkOff(0, 1, "objselect2", "mm_res_banm", 140, 30, 1, "SelectRanking", 2, "select", 0, 0, -128, -19, 256, 42, 1f);
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixBtnPushLinkOff(0, 2, "objselect3", "mm_res_banm", 140, 30, 1, "SelectKpShop", 2, "select", 0, 0, -128, -19, 256, 42, 1f);
+	if get_game_locale() == "ko" {
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x75472249h, "msgselect1", 1, 140, 30, 64, 16, 16, 0, 0, 1, string_get_by_texttype(0x865EB230h, 0xC2B536A0h), 0, 1, 0, 1, 1);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0xEC4E73F3h, "msgselect2", 1, 140, 30, 64, 16, 16, 0, 0, 1, string_get_by_texttype(0x865EB230h, 0xB5B20636h), 0, 1, 0, 1, 1);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x9B494365h, "msgselect3", 1, 140, 30, 64, 16, 16, 0, 0, 1, string_get_by_texttype(0x865EB230h, 0xBB698E04h), 0, 1, 0, 1, 1);
+	} else {
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x75472249h, "msgselect1", 1, 140, 30, 64, 16, 16, 0, 0, 0, string_get_by_texttype(0x865EB230h, 0xC2B536A0h), 0, 1, 0, 1, 1);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0xEC4E73F3h, "msgselect2", 1, 140, 30, 64, 16, 16, 0, 0, 0, string_get_by_texttype(0x865EB230h, 0xB5B20636h), 0, 1, 0, 1, 1);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x9B494365h, "msgselect3", 1, 140, 30, 64, 16, 16, 0, 0, 0, string_get_by_texttype(0x865EB230h, 0xBB698E04h), 0, 1, 0, 1, 1);
+	}
+	yw2.seq.prog_menu_006c.Menu_AnmObjChildSetup(0x9B494365h, "kp_icon", 1, 140, 30, "MATMENU2_RES_B_ANM", "ico_kp", 0, 0f, 0f);
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixDecideBtn("select_decide", 200, 1, "mm_res_banm", 1, "btn_a_on", "btn_a_off", "btn_a_gr_off");
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0xC5F1C9DBh, 0);
+	yw2.seq.prog_menu_006c.Menu_MatrixBtnSetFocusIndex($global47);
+	object_2d_set_offset(0x75472249h, 0, 0);
+	object_2d_set_offset(0xEC4E73F3h, 0, 44);
+	object_2d_set_offset(0x9B494365h, 0, 88);
+	set_object_2d_text(0x55023ACDh, string_get_by_texttype(0x865EB230h, 0x55AEA3C8h));
+	sub5323(-1, 22, 1f, 14f);
+	set_object_2d_animation_smooth(0xDC109DD4h, 0f, 0f, 14f, 2);
+	set_object_2d_animation_smooth(0xC2C400A9h, 0f, 0f, 14f, 2);
+	sub5322(-1, 30, 0f);
+	sub5323(-1, 30, 1f, 14f, 0);
+	FadeMenuInfo(1f, 14f);
+	RankingBattle_KPMoveIn();
+	yw2.seq.prog_common_011d.WaitFrame(20f);
+	if not get_global_bit_flag(0xD3A20656h) {
+		sub2190();
+		yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStatePush();
+		set_object_2d_opacity_fade(0xDC109DD4h, 0f, 15f);
+		set_object_2d_opacity_fade(0xC2C400A9h, 0f, 15f);
+		set_object_2d_opacity_fade(0x4AF4120Ch, 0f, 15f);
+		set_object_2d_opacity_fade(0xEBCA0D3Dh, 0f, 15f);
+		set_object_2d_opacity_fade(0x77544553h, 0f, 15f);
+		yw2.seq.prog_common_011d.ShowTalkWin(0f, 15f, 0x81D0E121h);
+		set_object_2d_opacity_fade(0x103A3B72h, 0f, 15f);
+		yw2.seq.prog_common_011d.WaitFrame(15f);
+		set_object_2d_priority(0x81D0E121h, 134);
+		yw2.seq.prog_common_011d.HelpTalkRun("hlp_175");
+		yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStatePop();
+		sub2191();
+		set_object_2d_text(0x8A5D1CE6h, sub13650(0x06D5BB44h));
+		yw2.seq.prog_common_011d.SetWinName(0xC7ECD020h);
+		object_2d_set_texture(0x81D0E121h, "anm_bustup_koushiki");
+		set_object_2d_texture_animated(0x81D0E121h, "01_01_普");
+		object_2d_set_scale(0x81D0E121h, 1f, 1f);
+		object_2d_move(0x81D0E121h, 288, 40);
+		set_object_2d_priority(0x81D0E121h, 130);
+		set_object_2d_texture_animated(0x61800622h, "", 0x00000004h);
+		sub5953(0x103A3B72h, -1, 6f);
+		yw2.seq.prog_menu_006c.Menu_MatrixBtnSetFocusIndex($global47);
+		set_object_2d_opacity_fade(0xDC109DD4h, 1f, 15f);
+		set_object_2d_opacity_fade(0xC2C400A9h, 1f, 15f);
+		set_object_2d_opacity_fade(0x4AF4120Ch, 1f, 15f);
+		set_object_2d_opacity_fade(0xEBCA0D3Dh, 1f, 15f);
+		set_object_2d_opacity_fade(0x77544553h, 1f, 15f);
+		yw2.seq.prog_common_011d.ShowTalkWin(1f, 15f, 0x81D0E121h);
+	}
+"#SelectRankingWait":
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStateCtrl(0);
+	set_user_input_lock_state(0);
+	$global35 = 0;
+	while ($global35 == 0);
+	log("g_mode", $global35);
+	set_user_input_lock_state(1);
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStateCtrl(1);
+	sub1112(sub1113(9));
+	if $global35 == 30 {
+		if $global34 != 2 {
+			$local0 = run_engine_command(2044);
+			if $local0 == 1 {
+				yw2.seq.prog_menu_006c.OpenInfoWinStrEx(0, string_get_by_texttype(0x865EB230h, 0x5CD1A303h), 0, 0, "no_jingle", 1, 1, 0);
+				goto "#SelectRankingWait"h;
+			} else {
+				bright_fade(0, -1f, 14f);
+			}
+		}
+	}
+	sub5323(-1, 30, 0f, 14f, 0);
+	if $global35 != 40 and $global35 != 31 {
+		RankingBattle_KPMoveOut();
+	}
+	if 3 == $global35 {
+		$global47 = 0;
+		set_object_2d_animation_smooth(0xC2C400A9h, -400, 0f, 14f, 1);
+		yw2.seq.prog_common_011d.WaitFrame(14f);
+		sub5310(1, 30);
+		return 0;
+	}
+	yw2.seq.prog_common_011d.WaitFrame(20f);
+	sub5310(1, 30);
+}
+
+Mode_SelectRanking($param0, $param1, $param2)
+{
+	if $param2 == 0 or $param2 == 1 {
+		return 0;
+	}
+	if $param2 >= 0 {
+		yw2.seq.prog_menu_006c.Menu_MatrixBtnSelectPlaySE();
+	}
+	if $param0 == 0 {
+		set_object_2d_text(0x103A3B72h, string_get_by_texttype(0x865EB230h, 0x97C19611h));
+		return 0;
+	}
+	if $param0 == 2 {
+		set_object_2d_text(0x103A3B72h, string_get_by_texttype(0x865EB230h, 0x79CFF73Dh));
+		return 0;
+	}
+	set_object_2d_text(0x103A3B72h, string_get_by_texttype(0x865EB230h, 0x0EC8C7ABh));
+}
+
+SelectRanking()
+{
+	$global47 = 1;
+	$global35 = 30;
+}
+
+SelectRandomPlay()
+{
+	$global47 = 0;
+	$global35 = 22;
+}
+
+SelectKpShop()
+{
+	$global47 = 2;
+	$global35 = 40;
+}
+
+CreateRankingRateObj($param0)
+{
+	create_object_2d("rank_bg", 0, 110, 30);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x0CEBEFFEh, "RANKMENU_RES_A_ANM", 0xC5C4EF21h, 0f, 1f);
+	create_object_2d("rank_chr00_02", 0, 120, 30, 0x61C924FDh, 0xD9754398h, $param0, 10f);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x61C924FDh, "RANKMENU_RES_A_ANM", 0xE48E98A0h, 0f, 1f);
+	create_object_2d("rank_chr01_02", 0, 120, 30);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0xD9754398h, "RANKMENU_RES_A_ANM", 0x5C32FFC5h, 0f, 1f);
+	create_object_2d("rank_chr00_01", 0, 120, 30, 0xF8C07547h, 0x407C1222h, $param0, 20f);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0xF8C07547h, "RANKMENU_RES_A_ANM", 0x7D87C91Ah, 0f, 1f);
+	create_object_2d("rank_chr01_01", 0, 120, 30);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x407C1222h, "RANKMENU_RES_A_ANM", 0xC53BAE7Fh, 0f, 1f);
+	create_object_2d("rank_chr00_00", 0, 120, 30, 0x8FC745D1h, 0x377B22B4h, $param0, 30f);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x8FC745D1h, "RANKMENU_RES_A_ANM", 0x0A80F98Ch, 0f, 1f);
+	create_object_2d("rank_chr01_00", 0, 120, 30);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x377B22B4h, "RANKMENU_RES_A_ANM", 0xB23C9EE9h, 0f, 1f);
+	$local0 = $param0 * 400;
+	object_2d_move(0x61C924FDh, $local0, 120);
+	object_2d_move(0xF8C07547h, $local0, 120);
+	object_2d_move(0x8FC745D1h, $local0, 120);
+	object_2d_move(0xD9754398h, $local0, 120);
+	object_2d_move(0x407C1222h, $local0, 120);
+	object_2d_move(0x377B22B4h, $local0, 120);
+	object_2d_set_pen_callback(0x61C924FDh, "PlayBattle"h);
+	object_2d_set_pen_callback(0xF8C07547h, "PlayBattle"h);
+	object_2d_set_pen_callback(0x8FC745D1h, "PlayBattle"h);
+	create_object_2d("rank_bar_bg", 0, 121, 30);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0xFCF446FDh, "RANKMENU_RES_A_ANM", 0x7267AD4Bh, 0f, 1f);
+	create_object_2d("rank_bar_00", 0, 121, 30);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x8176BD7Ch, "RANKMENU_RES_A_ANM", 0x0FE556CAh, 0f, 1f);
+	object_2d_set_scale(0x8176BD7Ch, $param0 * 2f, 1f);
+	create_object_2d("rank_bar_01", 0, 122, 30);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0xF6718DEAh, "RANKMENU_RES_A_ANM", 0x78E2665Ch, 0f, 1f);
+	object_2d_set_scale(0xF6718DEAh, 2f - $param0 * 2f, 1f);
+	create_object_2d("rank_vs", 0, 122, 30);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x389FECD6h, "RANKMENU_RES_A_ANM", 0xF1B0EC09h, 0f, 1f);
+	object_2d_set_offset(0x389FECD6h, ($param0 - 0.5f) * 372, 0);
+	create_object_2d("rank_trop", 0, 122, 30);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x26AC4242h, "RANKMENU_RES_A_ANM", 0xF01FE690h, 0f, 1f);
+	if $param0 > 0.53f {
+		set_object_2d_texture_animated(0x26AC4242h, 0x1E1187BCh);
+	}
+	if $param0 < 0.47f {
+		set_object_2d_texture_animated(0x26AC4242h, 0x6916B72Ah);
+	}
+	create_object_2d("rank_effect", 0, 121, 30);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup(0x38F37A44h, "RANKMENU_RES_A_ANM", 0xB66091F2h, $local0 - 5f, 115f, 0f, 1f);
+	set_object_2d_animation_smooth(0x38F37A44h, 5f, 5f, 30, 34);
+	sub5344(0, 0);
+}
+
+MoveRate($param0, $param1, $param2)
+{
+	$local0 = $param0 * 400;
+	tween_object_2d(0x61C924FDh, $local0, 120, $param1, $param2);
+	tween_object_2d(0xF8C07547h, $local0, 120, $param1, $param2);
+	tween_object_2d(0x8FC745D1h, $local0, 120, $param1, $param2);
+	tween_object_2d(0xD9754398h, $local0, 120, $param1, $param2);
+	tween_object_2d(0x407C1222h, $local0, 120, $param1, $param2);
+	tween_object_2d(0x377B22B4h, $local0, 120, $param1, $param2);
+	object_2d_set_scale_animated(0x8176BD7Ch, $param0 * 2f, 1f, $param1, $param2);
+	object_2d_set_scale_animated(0xF6718DEAh, 2f - $param0 * 2f, 1f, $param1, $param2);
+	set_object_2d_animation_smooth(0x389FECD6h, ($param0 - 0.5f) * 372, 0, $param1, $param2);
+	tween_object_2d(0x38F37A44h, $local0 - 5f, 115f, $param1, $param2);
+	yw2.seq.prog_common_011d.WaitFrame($param1);
+}
+
+PlayBattle()
+{
+	$local0 = (1f - $ctx6) * -400;
+	$local1 = $ctx6 * 400;
+	while (true) {
+		$local2 = random($ctx7);
+		$local3 = random(30f) + 30;
+		set_object_2d_animation_smooth($ctx4, -$local2, 0, $local3, 5);
+		set_object_2d_animation_smooth($ctx5, $local2, 0, $local3, 5);
+		yw2.seq.prog_common_011d.WaitFrame($local3);
+	}
+}
+
+PlayCharaBattle($param0)
+{
+	MoveRate(0.6f, 30, 0);
+	yw2.seq.prog_common_011d.WaitFrame(30);
+	MoveRate(0.4f, 30, 0);
+	yw2.seq.prog_common_011d.WaitFrame(30);
+	MoveRate(0.7f, 30, 0);
+	yw2.seq.prog_common_011d.WaitFrame(30);
+	MoveRate(0.3f, 30, 0);
+	yw2.seq.prog_common_011d.WaitFrame(30);
+	MoveRate(0.5f, 60, 0);
+	yw2.seq.prog_common_011d.WaitFrame(60);
+	object_2d_set_pen_callback(0x61C924FDh, "yw2.seq.prog_common_011d.Empty"h);
+	object_2d_set_pen_callback(0xF8C07547h, "yw2.seq.prog_common_011d.Empty"h);
+	object_2d_set_pen_callback(0x8FC745D1h, "yw2.seq.prog_common_011d.Empty"h);
+	if $param0 >= 0.5f {
+		MoveRate(1f, 20, 1);
+		object_2d_set_visibility(0xD9754398h, 0);
+		object_2d_set_visibility(0x407C1222h, 0);
+		object_2d_set_visibility(0x377B22B4h, 0);
+	} else {
+		MoveRate(0f, 20, 1);
+		object_2d_set_visibility(0x61C924FDh, 0);
+		object_2d_set_visibility(0xF8C07547h, 0);
+		object_2d_set_visibility(0x8FC745D1h, 0);
+	}
+	object_2d_set_visibility(0x389FECD6h, 0);
+	object_2d_set_visibility(0x38F37A44h, 0);
+}
+
+RankingResult($param0, $param1)
+{
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0xDDB91B09h, 1);
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0xC5F1C9DBh, 1);
+	$local0 = play_music2("tr0032");
+	smooth_end_bgm(get_current_bgm(), 60f);
+	SetStateInfoWin(string_get_by_texttype(0x865EB230h, 0xCC6EBE92h), 0);
+	bright_fade(0, -1f, 14f);
+	FadeMenuInfo(0f, 14f);
+	log("RankingResult");
+	run_engine_command(2030, $param0, 1);
+	while (is_bright_fade_not_over(0));
+	while ($global34 != 2 and run_engine_command(2031));
+	EndStateInfoWin();
+	if $global34 == 2 {
+		smooth_end_music(get_current_bgm(), 1f, 60f);
+		return 0;
+	}
+	$local1 = run_engine_command(2040);
+	sub2190();
+	set_overworld_render_mode(0, 0);
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStatePush();
+	create_object_2d("ranfade_clr", 0, 130, 31);
+	sub5420(0x30036A8Ch, 0, 0, 480, 272);
+	set_object_2d_tint(0x30036A8Ch, 0, 0, 0);
+	set_object_2d_opacity(0x30036A8Ch, 0);
+	create_object_2d("ranfade", 0, 130, 31);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x68203913h, "RANKMENU_RES_A_ANM", 0x0CEBEFFEh, 0f, 1f);
+	set_object_2d_opacity(0x68203913h, 0);
+	CreateRankingRateObj(0.5f);
+	set_object_2d_texture_animated(0x26AC4242h, 0xF52C0E2Fh);
+	set_object_2d_opacity(0x26AC4242h, 0);
+	smooth_end_music($local0);
+	yw2.seq.prog_common_011d.BrightFadeN(0, 14f);
+	set_object_2d_opacity_fade(0x26AC4242h, 1f, 10);
+	object_2d_set_scale(0x26AC4242h, 2f, 2f);
+	object_2d_set_scale_animated(0x26AC4242h, 1f, 1f, 30, 1);
+	while (sub5200(0x26AC4242h));
+	yw2.seq.prog_common_011d.WaitFrame(90);
+	object_2d_set_scale_animated(0x26AC4242h, 2f, 2f, 20, 1);
+	set_object_2d_opacity_fade(0x26AC4242h, 0f, 20);
+	yw2.seq.prog_common_011d.WaitFrame(45);
+	PlayCharaBattle($local1);
+	yw2.seq.prog_common_011d.WaitFrame(60);
+	set_object_2d_opacity_fade(0x30036A8Ch, 0.5f, 14f);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	create_object_2d("rankresult", 0, 130, 1);
+	object_2d_set_offset(0xB4566212h, 0, -240);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0xB4566212h, "RANKMENU_RES_A_ANM", 0x32F8F606h, 0f, 1f);
+	$local2 = sub15250(6);
+	$local3 = 0;
+	if $local1 >= 0.5f {
+		if $local2 == 0 {
+			set_object_2d_texture_animated(0xB4566212h, 0xCE99F547h);
+			$local3 = 1;
+		}
+		if $local2 == 1 {
+			set_object_2d_texture_animated(0xB4566212h, 0x45FFC690h);
+		}
+	} else {
+		if $local2 == 0 {
+			set_object_2d_texture_animated(0xB4566212h, 0x32F8F606h);
+		}
+		if $local2 == 1 {
+			set_object_2d_texture_animated(0xB4566212h, 0xB99EC5D1h);
+			$local3 = 1;
+		}
+	}
+	if $local3 {
+		object_2d_set_offset(0xB4566212h, 0, 0);
+		set_object_2d_opacity(0xB4566212h, 0);
+		set_object_2d_opacity_fade(0xB4566212h, 1f, 10);
+		object_2d_set_scale(0xB4566212h, 2f, 2f);
+		object_2d_set_scale_animated(0xB4566212h, 1f, 1f, 20, 1);
+	} else {
+		set_object_2d_animation_smooth(0xB4566212h, 0, 0, 45, 2);
+	}
+	yw2.seq.prog_common_011d.WaitFrame(80);
+	if $local3 {
+		sub15961($param1);
+	} else {
+		sub15960($param1);
+	}
+	yw2.seq.prog_menu_006c.OpenInfoWinStrEx(0, string_get_by_texttype(0x865EB230h, 0xB2DFC22Fh), 0, 0, "tr0004", 1, 1, 0);
+	$local0 = play_music2("tr0033");
+	set_object_2d_opacity_fade(0xB4566212h, 0, 14f, 1);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	$local7 = new[6];
+	run_engine_command(2042, $local8, $local4, $local5, $local6, $local7[0], $local7[1], $local7[2], $local7[3], $local7[4], $local7[5]);
+	set_object_2d_opacity_fade(0x68203913h, 1f, 14f);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	smooth_end_music($local0);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0xB4566212h, "RANKMENU_RES_A_ANM", 0x822B3EB9h, 0f, 1f);
+	object_2d_set_offset(0xB4566212h, 0, -120);
+	set_object_2d_animation_smooth(0xB4566212h, 0f, 0f, 20, 2);
+	yw2.seq.prog_common_011d.WaitFrame(20);
+	create_object_2d("rank_line01", 0, 130, 31);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0xCF382F3Ah, "RANKMENU_RES_A_ANM", 0xB83F1FACh, 0f, 1f);
+	create_object_2d("ranknum", 0, 131, 31);
+	object_2d_set_texture(0xCC140DD1h, "RANKMENU_RES_A_ANM");
+	sub5006(0xCC140DD1h, 0);
+	sub5640(0xCC140DD1h, "t_rank00", 84, 67);
+	if $local8 {
+		yw2.seq.prog_common_011d.Common_AnmMergeAddNumber2D(0xCC140DD1h, "", $local8, 175, 93, 23, 1);
+		if $local8 >= 100 {
+			set_object_2d_texture_animated(0xCF382F3Ah, 0xCF382F3Ah);
+		}
+	} else {
+		object_2d_set_anm(0xCC140DD1h, "?", 187, 93);
+	}
+	sub5641(0xCC140DD1h);
+	object_2d_set_offset(0xCF382F3Ah, 0, 120);
+	set_object_2d_animation_smooth(0xCF382F3Ah, 0f, 0f, 20, 2);
+	object_2d_set_offset(0xCC140DD1h, 0, 120);
+	set_object_2d_animation_smooth(0xCC140DD1h, 0f, 0f, 20, 2);
+	create_object_2d("rank_title", 0, 131, 31);
+	sub5006(0x063237F6h, 0);
+	object_2d_move(0x063237F6h, 200, 188);
+	set_object_2d_opacity(0x063237F6h, 0);
+	SetRBTitle($local8, $local2);
+	yw2.seq.prog_common_011d.WaitFrame(60);
+	set_object_2d_opacity_fade(0x063237F6h, 1f, 10);
+	object_2d_set_scale(0x063237F6h, 2f, 2f);
+	object_2d_set_scale_animated(0x063237F6h, 1f, 1f, 20, 1);
+	yw2.seq.prog_common_011d.WaitFrame(40);
+	if $local8 != 0 and $local8 <= 30 {
+		sub15966($local8);
+		yw2.seq.prog_menu_006c.OpenInfoWinStrEx(0, string_get_by_texttype(0x865EB230h, 0x2BD69395h), 0, 0, "tr0004", 1, 1, 0);
+	}
+	run_engine_command(2045);
+	yw2.seq.prog_menu_006c.SaveWindowOnly();
+	smooth_end_music(get_current_bgm(), 1f, 60f);
+	yw2.seq.prog_common_011d.BrightFadeB(0, 14f);
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStatePop();
+	sub2191();
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0xDDB91B09h, 0);
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0xC5F1C9DBh, 0);
+}
+
+RankingMain($param0)
+{
+	sub2190();
+	set_overworld_render_mode(0, 0);
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStatePush();
+	yw2.seq.prog_common_011d.WaitBGBuild();
+	CreateRankingRateObj($param0);
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnSetup(1, 2, 1, "SelectRankingTeam", 2);
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixBtnPushLinkOff(0, 0, "objselect1", "mm_res_banm", 140, 30, 1, "SelectTeamGanso", 2, "select", 0, 0, -128, -19, 256, 42, 1f);
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixBtnPushLinkOff(0, 1, "objselect2", "mm_res_banm", 140, 30, 1, "SelectTeamHonke", 2, "select", 0, 0, -128, -19, 256, 42, 1f);
+	if get_game_locale() == "ko" {
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x75472249h, "msgselect1", 1, 140, 30, 64, 16, 16, 0, 0, 1, string_get_by_texttype(0x865EB230h, 0x2CBB578Ch), 0, 1, 0, 1, 1);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0xEC4E73F3h, "msgselect2", 1, 140, 30, 64, 16, 16, 0, 0, 1, string_get_by_texttype(0x865EB230h, 0x5BBC671Ah), 0, 1, 0, 1, 1);
+	} else {
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0x75472249h, "msgselect1", 1, 140, 30, 64, 16, 16, 0, 0, 0, string_get_by_texttype(0x865EB230h, 0x2CBB578Ch), 0, 1, 0, 1, 1);
+		yw2.seq.prog_menu_006c.Menu_MsgObjChildSetupEx(0xEC4E73F3h, "msgselect2", 1, 140, 30, 64, 16, 16, 0, 0, 0, string_get_by_texttype(0x865EB230h, 0x5BBC671Ah), 0, 1, 0, 1, 1);
+	}
+	yw2.seq.prog_menu_006c.Menu_CreateMatrixDecideBtn("select_decide", 200, 1, "mm_res_banm", 1, "btn_a_on", "btn_a_off", "btn_a_gr_off");
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0xC5F1C9DBh, 0);
+	yw2.seq.prog_menu_006c.Menu_MatrixBtnSetFocusIndex(0);
+	object_2d_set_offset(0x75472249h, 0, 23);
+	object_2d_set_offset(0xEC4E73F3h, 0, 67);
+	sub5322(-1, 30, 0f);
+	sub5323(-1, 30, 1f, 14f, 0);
+	yw2.seq.prog_common_011d.BrightFadeN(0, 14f);
+	set_user_input_lock_state(0);
+	while ($global35 == 30);
+	set_user_input_lock_state(1);
+	sub5323(1, 30, 0f, 14f, 0);
+	yw2.seq.prog_common_011d.BrightFadeB(0, 14f);
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStatePop();
+	sub2191();
+	bright_fade(0, 0f, 14f);
+}
+
+SelectRankingTeam($param0, $param1, $param2)
+{
+	if $param2 == 0 or $param2 == 1 {
+		return 0;
+	}
+	if $param2 >= 0 {
+		yw2.seq.prog_menu_006c.Menu_MatrixBtnSelectPlaySE();
+	}
+	if $param0 == 0 {
+		set_object_2d_text(0x55023ACDh, string_get_by_texttype(0x865EB230h, 0x471B0C26h));
+		return 0;
+	}
+	set_object_2d_text(0x55023ACDh, string_get_by_texttype(0x865EB230h, 0xDE125D9Ch));
+}
+
+SelectTeamGanso()
+{
+	spawn_coroutine(0xF9AC6497h, 0);
+}
+
+SelectTeamHonke()
+{
+	spawn_coroutine(0xF9AC6497h, 1);
+}
+
+SelectTeamIntr($param0)
+{
+	$global52 = $param0;
+	sub2190();
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStateCtrl(1);
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStatePush();
+	set_object_2d_animation_smooth("select_decide", 0, 32, 14f, 1);
+	sub5323(1, 30, 0f, 14f, 0);
+	FadeMenuInfo(0f, 14f);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	create_object_2d("ranfade", 0, 130, 31);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x68203913h, "RANKMENU_RES_A_ANM", 0x0CEBEFFEh, 0f, 1f);
+	set_object_2d_opacity(0x68203913h, 0);
+	create_object_2d("rank_line01", 0, 130, 31);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0xCF382F3Ah, "RANKMENU_RES_A_ANM", 0xB83F1FACh, 0f, 1f);
+	object_2d_move(0xCF382F3Ah, 0, -76);
+	create_object_2d("rank_line02", 0, 130, 31);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x56317E80h, "RANKMENU_RES_A_ANM", 0x56317E80h, 0f, 1f);
+	create_object_2d("ranknum", 0, 131, 31);
+	object_2d_set_texture(0xCC140DD1h, "RANKMENU_RES_A_ANM");
+	sub5006(0xCC140DD1h, 0);
+	create_object_2d("rank_name", 0, 131, 31);
+	yw2.seq.prog_common_011d.Common_MsgObjSetup_Ex2(0x58836EF9h, 32, 262, 71, 2, 2, 0, 0, 0, 1, 0);
+	create_object_2d("rank_title", 0, 131, 31);
+	sub5006(0x063237F6h, 0);
+	object_2d_move(0x063237F6h, 114, 120);
+	create_object_2d("rank_point", 0, 131, 31);
+	object_2d_set_texture(0x9AA1BCB9h, "MATMENU2_RES_A_ANM");
+	sub5006(0x9AA1BCB9h, 0);
+	object_2d_move(0x9AA1BCB9h, 189, 124);
+	for ($local0 = 0; $local0 < 6; $local0++) {
+		$local1 = format("rank_medal%d", $local0);
+		create_object_2d($local1, 0, 131, 31);
+		object_2d_move($local1, 59 + 48 * $local0, 171);
+	}
+	create_object_2d("f_rank", 1, 140, 31);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x7C112207h, "MATMENU2_RES_B_ANM", 0x7C112207h, 0f, 1f);
+	MenuList_CategorySetup(1, 0, 0, 0, 0, 0, 0);
+	$global17 = 30;
+	if $global52 == sub15250(6) {
+		if $global50 == 0 or $global50 > 30 {
+			$global17 += 1;
+		}
+	}
+	MenuList_BtnSetupOriginEx("rank_list", 5, "MATMENU2_RES_B_ANM", 200, 31, "Empty", -1, "sel_rank", -70, 0, 272, 26, 30, "Menu_CreateMatrixBtnTouch", 0, 0, 5);
+	log("MenuList_BtnSetup");
+	$local1 = format("comm_vs_d00_%s", get_game_locale());
+	MenuList_CreateScrollBar("scroll_bg", "MATMENU2_RES_B_ANM", "scroll_bg", $local1, 31, 0, 8, 4f, 8f, 145, 0x3DD976CFh, 0, 0);
+	MenuList_CreateScrollCollision("SCROLL_COL");
+	yw2.seq.prog_menu_006c.Menu_MatrixBtnSetFocusIndex(0);
+	ListMenu_ListUpdate(0, 0);
+	sub5323(-1, 31, 1f, 14f, 0);
+	set_object_2d_opacity_fade(0x68203913h, 1f, 14f);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	set_user_input_lock_state(0);
+	while ($global35 == 30);
+	$global35 = 30;
+	set_user_input_lock_state(1);
+	sub5323(-1, 31, 0f, 14f);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	set_object_2d_animation_smooth("select_decide", 0, 0, 14f, 2);
+	sub5323(1, 30, 1f, 14f, 0);
+	FadeMenuInfo(1f, 14f);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStatePop();
+	yw2.seq.prog_menu_006c.MenuCmd_MatrixBtnStateCtrl(0);
+	sub2191();
+	set_user_input_lock_state(0);
+}
+
+RankingList_DrawInit()
+{
+	for ($local0 = 0; $local0 < $global22; $local0++) {
+		object_2d_move($global7[$local0], -94, 7);
+		object_2d_move($global6[$local0], -94, 6);
+		object_2d_move($global5[$local0], -26, 2f);
+		object_2d_set_scale($global5[$local0], 0.54545456f, 0.54545456f);
+		object_2d_set_texture($global7[$local0], "MATMENU2_RES_B_ANM");
+	}
+}
+
+RankingList_DrawUpdate($param0, $param1)
+{
+	$local0 = GetListAllNum();
+	$local1 = GetListSeeAndMarginNum();
+	for ($local2 = 0; $local2 < $local1; $local2++) {
+		if $local2 == $local1 - 1 {
+			$local3 = $param1 - 1;
+		} else {
+			$local3 = $local2 + $param1;
+		}
+		if $local3 >= 0 and $local3 < $local0 {
+			if $local3 < 30 {
+				$local7 = $local3 + 1;
+				run_engine_command(2041, $global52, $local3, $local4, $local5, $local6);
+			} else {
+				run_engine_command(2042, $local7, $local4, $local5, $local6);
+			}
+			if $local6 or $local3 == 30 {
+				object_2d_set_visibility($global5[$local2], 1);
+				yw2.seq.prog_menu_006c.Menu_MedalIconImgSetupByCRC($global5[$local2], $local5);
+				sub5439($global5[$local2], 0x42FD8AC4h);
+				if $local7 == 0 or $local7 > 30 or $local7 == $global50 and $global52 == sub15250(6) {
+					object_2d_set_visibility($global6[$local2], 1);
+					sub5640($global6[$local2], 0x1C04F5D0h, 0, 0);
+					sub5641($global6[$local2]);
+				} else {
+					object_2d_set_visibility($global6[$local2], 0);
+				}
+				object_2d_set_visibility($global3[$local2], 1);
+				set_object_2d_text($global3[$local2], $local4);
+				object_2d_set_visibility($global7[$local2], 1);
+				sub5640($global7[$local2], 0x4299C1ACh, 53, 0);
+				if $local7 == 0 or $local7 > 30 {
+					object_2d_set_anm($global7[$local2], 0x68C73DC4h, 34, 0);
+				} else {
+					yw2.seq.prog_common_011d.Common_AnmMergeAddNumber2D($global7[$local2], "", $local7, 29, 0, 11, 1);
+				}
+				yw2.seq.prog_common_011d.Common_AnmMergeAddNumber2D($global7[$local2], "", $local6, 256, 0, 11, 0);
+				object_2d_set_anm($global7[$local2], 0xDB909016h, 269, 0);
+				sub5641($global7[$local2]);
+			} else {
+				MenuList_SelectBlank($local2);
+			}
+		}
+	}
+}
+
+RankingList_InfoUpdate($param0)
+{
+	if $param0 < 30 {
+		$local3 = $param0 + 1;
+		run_engine_command(2041, $global52, $param0, $local0, $local1, $local2, $local4, $local5, $local6, $local7, $local8, $local9);
+	} else {
+		run_engine_command(2042, $local3, $local0, $local1, $local2, $local4, $local5, $local6, $local7, $local8, $local9);
+	}
+	if $local2 or $param0 == 30 {
+		SetActvRanking(1);
+	} else {
+		SetActvRanking(0);
+		object_2d_set_pen_callback(0x063237F6h, "yw2.seq.prog_common_011d.Empty"h);
+		sub5400(0x063237F6h);
+		return 0;
+	}
+	$local10 = new[6];
+	$local10[0] = $local4;
+	$local10[1] = $local5;
+	$local10[2] = $local6;
+	$local10[3] = $local7;
+	$local10[4] = $local8;
+	$local10[5] = $local9;
+	sub5640(0xCC140DD1h, "", 0, 0);
+	if $local3 {
+		yw2.seq.prog_common_011d.Common_AnmMergeAddNumber2D(0xCC140DD1h, "", $local3, 175, 17, 23, 1);
+	} else {
+		object_2d_set_anm(0xCC140DD1h, "?", 187, 17);
+	}
+	if $local3 >= 100 {
+		set_object_2d_texture_animated(0xCF382F3Ah, 0xCF382F3Ah);
+	}
+	sub5641(0xCC140DD1h);
+	set_object_2d_text(0x58836EF9h, $local0);
+	sub5640(0x9AA1BCB9h, "win_r", -2, -24);
+	object_2d_set_anm(0x9AA1BCB9h, "win_p", 0, 0);
+	yw2.seq.prog_common_011d.Common_AnmMergeAddNumber2D(0x9AA1BCB9h, "win_p", $local2, 127, 0, 18, 0);
+	sub5641(0x9AA1BCB9h);
+	SetRBTitle($local3, $global52);
+	for ($local11 = 0; $local11 < 6; $local11++) {
+		$local12 = crc32(format("rank_medal%d", $local11));
+		if $local10[$local11] {
+			object_2d_set_visibility($local12, 1);
+			yw2.seq.prog_menu_006c.Menu_MedalIconImgSetupByCRC($local12, $local10[$local11]);
+		} else {
+			object_2d_set_visibility($local12, 0);
+		}
+	}
+}
+
+SetActvRanking($param0)
+{
+	object_2d_set_visibility(0xCF382F3Ah, $param0);
+	object_2d_set_visibility(0x56317E80h, $param0);
+	object_2d_set_visibility(0xCC140DD1h, $param0);
+	object_2d_set_visibility(0x58836EF9h, $param0);
+	object_2d_set_visibility(0x9AA1BCB9h, $param0);
+	object_2d_set_visibility2(0x063237F6h, $param0);
+	object_2d_set_visibility(0xC8297BE8h, $param0);
+	object_2d_set_visibility(0xBF2E4B7Eh, $param0);
+	object_2d_set_visibility(0x26271AC4h, $param0);
+	object_2d_set_visibility(0x51202A52h, $param0);
+	object_2d_set_visibility(0xCF44BFF1h, $param0);
+	object_2d_set_visibility(0xB8438F67h, $param0);
+}
+
+SetRankTitle()
+{
+	yw2.seq.prog_common_011d.WaitBGBuild();
+	$local0 = get_img_width($global53);
+	$local1 = get_img_height($global53);
+	object_2d_set_img(0x063237F6h, $global53, $local0 / 2, $local1 / 2);
+}
+
+SetRBTitle($param0, $param1)
+{
+	$local0 = $global53;
+	$global53 = BuildTitleRankImageRB($param0, $param1);
+	object_2d_set_pen_callback(0x063237F6h, "SetRankTitle"h);
+}
+
+GetTitleID($param0, $param1)
+{
+	if $param0 == 0 {
+		return 0;
+	}
+	$local0 = 0;
+	if $param1 {
+		$local0 = 100;
+	}
+	if $param0 >= 31 or $param0 == 0 {
+		$local0 += 9;
+		return $local0;
+	}
+	if $param0 >= 21 {
+		$local0 += 8;
+		return $local0;
+	}
+	if $param0 >= 11 {
+		$local0 += 7;
+		return $local0;
+	}
+	if $param0 >= 6 {
+		$local0 += 6;
+		return $local0;
+	}
+	$local0 += $param0;
+	return $local0;
+}
+
+BuildTitleRankImageRB($param0, $param1)
+{
+	$local1 = GetTitleID($param0, $param1);
+	$local0 = format("vs_rank_rb%03d_%s", $local1, get_game_locale());
+	$local2 = format("vs_rank_rb%03d", $local1);
+	if not xi_is_exist($local0) {
+		load_xi2($local0, format("data/menu/vs_rank/%s_<LG>", $local2));
+	}
+	return $local0;
+}
+
+RankingBattleMain()
+{
+	sub5323(-1, 30, 0f, 14f, 0);
+	sub5323(-1, 22, 0f, 14f);
+	set_object_2d_animation_smooth(0xC2C400A9h, -400, 0f, 14f, 1);
+	set_object_2d_animation_smooth(0xDC109DD4h, -400, 0f, 14f, 1);
+	FadeMenuInfo(0, 14f);
+	run_engine_command(2024, 3);
+	log("RankingBattleMain in");
+	$global46 = 0;
+	SelectMember();
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0xDDB91B09h, 1);
+	yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0xC5F1C9DBh, 1);
+	yw2.seq.prog_menu_006c.MenuBtn_MoveIn("select_back");
+	if $global34 == 2 {
+		return 0;
+	}
+	if $global34 == 1 {
+		$global34 = 0;
+		return 0;
+	}
+	sub2190();
+	MatchingMenu_CreateObj(3, 1);
+	sub3544("MATMENU2_RES_A_ANM", 0x19F7397Eh, $local0, $local1);
+	create_object_2d("vs_point_l", 0, 110, 1);
+	object_2d_set_texture(0x2D3BD71Fh, "MATMENU2_RES_A_ANM");
+	sub5006(0x2D3BD71Fh, 0);
+	object_2d_set_parent(0x2D3BD71Fh, 0x19F7397Eh);
+	object_2d_move(0x2D3BD71Fh, -$local0, -$local1);
+	sub3544("MATMENU2_RES_A_ANM", 0xE3F8041Dh, $local0, $local1);
+	create_object_2d("vs_point_r", 0, 110, 1);
+	object_2d_set_texture(0xD734EA7Ch, "MATMENU2_RES_A_ANM");
+	sub5006(0xD734EA7Ch, 0);
+	object_2d_set_parent(0xD734EA7Ch, 0xE3F8041Dh);
+	object_2d_move(0xD734EA7Ch, -$local0 + 225, -$local1);
+	$local2 = get_game_locale(1);
+	if $local2 == "en" or $local2 == "ko" or $local2 == "engb" {
+		sub5640(0x2D3BD71Fh, "win_p", 13, 177);
+	} else {
+		sub5640(0x2D3BD71Fh, "win_r", 13, 177);
+	}
+	yw2.seq.prog_common_011d.Common_AnmMergeAddNumber2D(0x2D3BD71Fh, "win_p", sub15250(4), 127, 177, 18, 0);
+	sub5641(0x2D3BD71Fh);
+	PlayStrmSE();
+	set_object_2d_animation_smooth(0x19F7397Eh, 0, 0, 20, 1);
+	SetStateInfoWin(string_get_by_texttype(0x865EB230h, 0xB55C581Ch), 0);
+	run_engine_command(2022, 0x4DD50387h);
+	run_engine_command(2000, 0x00000004h, 1);
+	run_engine_command(2001);
+	SetState(10);
+	$local0 = 0;
+	while ($global34 == 10) {
+		$local1 = run_engine_command(2004);
+		if $local1 >= 1 {
+			break;
+		}
+		yield;
+		if $local0 < 900 {
+			$local0 += get_delta_time();
+			if $local0 >= 900 {
+				set_user_input_lock_state(0);
+				object_2d_set_visibility(0xC5F1C9DBh, 0);
+				yw2.seq.prog_menu_006c.CreateMenuBtnEx2("vs_back", 200, 1, "mm_res_banm", "btn_b_on", "btn_b_off", "cancel", 1, 3, 7, 0, 0, 0, 76, 32, "btn_b_gr_off");
+				sub5310(-1, 29, 0);
+				SetStateInfoWin(string_get_by_texttype(0x865EB230h, 0xB55C581Ch), 1);
+			}
+		}
+	}
+	set_user_input_lock_state(1);
+	EndStateInfoWin();
+	if $global34 == 1 {
+		WaitClose();
+		$global34 = 0;
+	}
+	if $global34 != 10 {
+		sub2191();
+		yw2.seq.prog_menu_006c.MenuBtn_CtrlLock(0xC5F1C9DBh, 0);
+		return 0;
+	}
+	$local2 = run_engine_command(2103);
+	if $local2 {
+		run_engine_command(2020, -1, $local3, $local5, $local4, 1, $local6, $local7);
+		SetGuestInfo($local3, $local5, $local4);
+	} else {
+		run_engine_command(2020, -1, $local3, $local5, $local4, 0, $local6, $local7);
+		SetGuestInfo($local3, $local5, $local4);
+	}
+	$local8 = get_game_locale(1);
+	if $local8 == "en" or $local8 == "ko" or $local8 == "engb" {
+		sub5640(0xD734EA7Ch, "win_p", 13, 177);
+	} else {
+		sub5640(0xD734EA7Ch, "win_r", 13, 177);
+	}
+	yw2.seq.prog_common_011d.Common_AnmMergeAddNumber2D(0xD734EA7Ch, "win_p", $local7, 127, 177, 18, 0);
+	sub5641(0xD734EA7Ch);
+	PlayStrmSE();
+	set_object_2d_animation_smooth(0xE3F8041Dh, 0, 0, 20, 1);
+	if sub15250(2, $local7) > 0 {
+		set_object_2d_animation_smooth(0xCE4C0BEAh, 0, 0, 20, 1);
+	}
+	SlideInVS();
+	if $local2 {
+		if not run_engine_command(2006) {
+			SetErr();
+			WaitClose();
+			sub2191();
+			return 0;
+		}
+	} else {
+		while (not run_engine_command(2007) and $global34 == 10);
+	}
+	yw2.seq.prog_common_011d.WaitFrame(120);
+	set_temp_bit_flag(0x8324D669h, 1);
+	if BattleStart() {
+		sub2102();
+		sub2102();
+		while (1);
+	}
+	sub2191();
+	set_temp_bit_flag(0x8324D669h, 0);
+}
+
+IsMemberSelectTimer()
+{
+	return $global46;
+}
+
+SelectMember()
+{
+	log("SelectMember");
+	yw2.seq.prog_menu_006c.MenuBtn_MoveOut("select_decide");
+	yw2.seq.prog_menu_006c.MenuBtn_MoveOut("select_back");
+	yw2.seq.prog_menu_006c.MenuBtn_MoveOut("vs_decide");
+	yw2.seq.prog_menu_006c.MenuBtn_MoveOut("vs_back");
+	sub5323(-1, 30, 0f, 14f, 0);
+	yw2.seq.prog_common_011d.WaitFrame(14f);
+	if object_2d_is_exist(0x42BD6ECAh) {
+		object_2d_set_visibility(0x42BD6ECAh, 0);
+	}
+	$local0 = run_engine_command(2025);
+	if $local0 == 3 {
+		sub15467(0xC4AF1C9Ah, 1);
+	}
+	if $local0 == 2 {
+		sub15467(0x5DA64D20h, 1);
+	}
+	start_menu_event(2057);
+	while (is_menu_event_not_over());
+}
+
+RankingBattle_KPSetup()
+{
+	create_object_2d("rank_kp_bg", 1, 200, 1);
+	yw2.seq.prog_common_011d.Common_AnmObjSetup_PosAnm(0x8D06CA13h, "mm_res_banm_skin", 0x5CF4ECADh, 0f, 1f);
+	object_2d_set_parent(0x8D06CA13h, "mm_obj_btitle");
+	object_2d_get_drag_delta(0x8D06CA13h, $local0, $local1);
+	$local2 = create_object_2d("rank_kp_bg2", 1, 200, 1);
+	object_2d_set_texture($local2, "MATMENU2_RES_B_ANM");
+	set_object_2d_texture_animated($local2, "f_kp");
+	object_2d_set_parent($local2, 0x8D06CA13h);
+	object_2d_move($local2, -$local0, -$local1);
+	$local3 = get_battle_points();
+	$local4 = create_object_2d("rank_kp_val", 1, 200, 1);
+	object_2d_set_texture($local4, 0xE2407567h);
+	sub5640($local4, "", 0, 0);
+	yw2.seq.prog_common_011d.Common_AnmMergeAddNumber2D($local4, "yen_", $local3, 283 - $local0, 1 - $local1, 14, 0);
+	sub5641($local4);
+	object_2d_set_parent($local4, 0x8D06CA13h);
+	object_2d_set_offset(0x8D06CA13h, 128, 0);
+}
+
+RankingBattle_KPMoveIn()
+{
+	RankingBattle_KPUpdata();
+	set_object_2d_animation_smooth(0x8D06CA13h, 0, 0, 14f, 2);
+}
+
+RankingBattle_KPMoveOut()
+{
+	set_object_2d_animation_smooth(0x8D06CA13h, 128, 0, 14f, 1);
+}
+
+RankingBattle_KPOut()
+{
+	object_2d_set_offset(0x8D06CA13h, 128, 0);
+}
+
+RankingBattle_KPUpdata()
+{
+	object_2d_get_drag_delta(0x8D06CA13h, $local0, $local1);
+	$local2 = get_battle_points();
+	$local3 = 0x5F4029C0h;
+	object_2d_set_texture($local3, 0xE2407567h);
+	sub5640($local3, "", 0, 0);
+	yw2.seq.prog_common_011d.Common_AnmMergeAddNumber2D($local3, "yen_", $local2, 283 - $local0, 1 - $local1, 14, 0);
+	sub5641($local3);
+}
+
+KpShop()
+{
+	log("KpShop");
+	sub2190();
+	yw2.seq.prog_common_011d.BrightFadeAllB(5f);
+	set_overworld_render_mode(0);
+	set_temp_byte_flag(0xC99C90E8h, 0);
+	set_temp_byte_flag(0xADBA2641h, 1);
+	set_temp_byte_flag(0xDEDC17BCh, 8);
+	start_menu_event(2150);
+	while (is_menu_event_not_over());
+	yield;
+	RankingBattle_KPUpdata();
+	yw2.seq.prog_common_011d.BrightFadeAllN(5f);
+	sub2191();
+	log("KpShop_END");
+}
