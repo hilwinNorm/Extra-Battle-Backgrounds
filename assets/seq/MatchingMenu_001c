@@ -1268,7 +1268,7 @@ BuildTitleRankImage($param0)
 
 matmenu_listinit()
 {
-	$global40 = new[81];
+	$global40 = new[82];
 	$global40[0] = 0xC5B03C13h;
 	$global40[1] = 0x4DD50387h;
 	$global40[2] = 0xFF19A031h;
@@ -1365,7 +1365,7 @@ SelectMapList()
 	}
 	IconScroll_SetupParam(41, 2, 4, 64f, 64f);
 	$local1 = format("comm_vs_d00_%s", get_game_locale());
-	IconScroll_CreateScrollObject("MATMENU2_RES_B_ANM", "stage_scroll_bg", $local1, 43, "scroll_icon_l", "scroll_icon_r", 0, 76, 320, 150, 240, 4, 8, 4, 272);
+	IconScroll_CreateScrollObject("MATMENU2_RES_B_ANM", "stage_scroll_bg", $local1, 43, "scroll_icon_l", "scroll_icon_r", 0, 80, 320, 150, 240, 4, 8, 4, 272);
 	IconScroll_SetupMatrix(43, "MATMENU2_RES_B_ANM", "btn_stage");
 	IconScroll_ScrollArrowSetOfs(0, 24);
 	sub5322(1, 43, 1f);
